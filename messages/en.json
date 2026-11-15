@@ -1442,7 +1442,7 @@
     "mind-map": "online mind map, mind map maker, mind mapping tool, Markdown mind map, browser mind map editor",
     "jwt": "JWT decoder,JWT parser,decode JWT token,JWT signature verifier,inspect JWT payload,HS256 validator,JWT decoder online,view JWT payload,HS256 signature verify,debug JWT online",
     "audio-lyric-video": "lyric video maker, MV generator, MP3 to MP4, LRC lyric video, music video maker online, make lyric video",
-    "font-preview": "font preview, online font viewer, TTF preview, OTF preview, WOFF preview",
+    "font-preview": "font preview, online font viewer, local font preview, system fonts, view installed fonts, TTF preview, OTF preview, WOFF preview",
     "video-remove-watermark": "remove video watermark, video watermark remover, video watermark removal online, delete logo from video, free video watermark remover",
     "video-to-gif": "video to gif, mp4 to gif, video to gif converter online, make gif from video, free gif maker",
     "video-compress": "compress video, video compressor online, reduce video file size, free video compression, mp4 compressor",
@@ -5621,7 +5621,7 @@
     },
     "font-preview": {
       "name": "Font Preview",
-      "description": "Upload a TTF, OTF, WOFF or WOFF2 font and preview your own text with adjustable size, line height and spacing, locally in your browser."
+      "description": "Browse and pick fonts installed on your computer, or upload a TTF, OTF, WOFF or WOFF2 file, then preview your own text with adjustable size, line height and spacing, locally in your browser."
     },
     "video-remove-watermark": {
       "name": "Video Watermark Remover",
@@ -5668,11 +5668,41 @@
   "font_preview": {
     "settings": "Font and text",
     "clear": "Clear font",
-    "upload": "Upload font",
+    "source_label": "Font source",
+    "source_system": "Installed fonts",
+    "source_upload": "Upload font",
+    "system_hint": "Click to load and your browser will ask permission to read the fonts installed on this computer. Both the permission and the font data stay on your device.",
+    "scan": "Load installed fonts",
+    "scan_again": "Scan again",
+    "scan_idle": "Installed fonts have not been read yet",
+    "scanning": "Reading installed fonts…",
+    "scan_ready": "Found {count} fonts",
+    "scan_empty": "No fonts were found. Try scanning again or type a font name directly.",
+    "search": "Search fonts",
+    "search_placeholder": "Search by family, style or PostScript name",
+    "search_clear": "Clear search",
+    "font_count": "Showing {shown} of {total}",
+    "font_list_label": "Installed font list",
+    "common_label": "Common font names",
+    "common_placeholder": "Choose a common font name",
+    "custom_label": "Enter a font name",
+    "custom_placeholder": "For example, Helvetica Neue",
+    "custom_apply": "Apply",
+    "common_hint": "When enumeration is unavailable, pick or type a font name. Names that are not installed fall back to the default system font.",
+    "upload": "Choose a font file",
     "formats": "TTF / OTF / WOFF / WOFF2, up to 30 MB",
     "loading": "Loading font…",
     "loaded": "Loaded: {name}",
-    "no_font": "No font loaded",
+    "no_font": "No font selected",
+    "current_font": "Current font: {name}",
+    "file_label": "Font file: {name}",
+    "source_badge": {
+      "system": "Installed font",
+      "fallback": "System font stack",
+      "manual": "Font name",
+      "upload": "Uploaded file"
+    },
+    "fallback_note": "This font file could not be read directly, so the preview uses the system font stack by name.",
     "text": "Preview text",
     "placeholder": "Enter text to preview",
     "reset_text": "Restore sample text",
@@ -5680,26 +5710,32 @@
     "size": "Font size: {value} px",
     "line_height": "Line height: {value}",
     "spacing": "Letter spacing: {value} px",
-    "privacy": "Fonts and text stay in this browser. Nothing is uploaded or installed on your system.",
+    "privacy": "Fonts and text stay in this browser. Nothing is uploaded or installed on your system; reading installed fonts requires browser permission.",
     "preview": "Live preview",
-    "fallback": "Missing characters may use a system fallback font. Visible text does not prove the uploaded font includes every character.",
-    "empty_preview": "Upload a font to preview your text here.",
+    "fallback": "Missing characters may use a system fallback font. Visible text does not prove the font includes every character.",
+    "empty_preview": "Pick an installed font or upload a font file to preview your text here.",
     "errors": {
       "empty": "The font file is empty. Please choose another file.",
       "format": "Choose a TTF, OTF, WOFF or WOFF2 font.",
       "size": "The font file must be no larger than 30 MB.",
       "load": "The font could not be loaded. It may be damaged or unsupported by this browser."
+    },
+    "local_errors": {
+      "unsupported": "This browser cannot list installed fonts. Use the latest Chrome or Edge, or enter a font name / upload a font file instead.",
+      "insecure": "Reading installed fonts requires a secure context. Open this page over HTTPS or on localhost.",
+      "permission": "Font access was denied, or must be triggered by clicking the button. Try again and allow the browser prompt, or enter a font name directly.",
+      "failed": "Could not read installed fonts. Try again, or enter a font name / upload a font file."
     }
   },
   "font_preview_content": {
     "overview": [
-      "Preview your own text in a local font without installing it. Once a font loads, the preview uses it to render headings, paragraphs and numbers so you can inspect their appearance.",
-      "Rendering uses your current browser’s font engine. Font size, line height and letter spacing are independent controls. Replacing the font keeps your text and settings for comparing the same passage."
+      "Preview your own text without installing anything. Load and pick from the fonts already installed on your computer, or upload a font file, and the preview renders headings, paragraphs and numbers in that font.",
+      "The installed-font list can be searched by family, style or PostScript name. Rendering uses your current browser’s font engine; size, line height and letter spacing are independent controls, and switching fonts keeps your text and settings for comparing the same passage."
     ],
     "steps": [
       [
         "Choose a font",
-        "Select one TTF, OTF, WOFF or WOFF2 file no larger than 30 MB and wait for it to load."
+        "Click to load installed fonts and allow the browser permission prompt, then search and pick one from the list. Alternatively switch to upload and choose a TTF, OTF, WOFF or WOFF2 file no larger than 30 MB."
       ],
       [
         "Enter your text",
@@ -5726,12 +5762,16 @@
     ],
     "notes": [
       "Missing glyphs may fall back to a system font; this tool does not validate character coverage.",
-      "Loading a font does not install it on your operating system. Choose the file again after refreshing.",
-      "Rendering varies across browsers and operating systems and may differ from print or design software."
+      "Listing installed fonts relies on the browser’s Local Font Access API, available mainly in Chrome and Edge. In other browsers, enter a font name or upload a font file instead.",
+      "Fonts are never installed on your system or uploaded; rendering varies across browsers and operating systems and may differ from print or design software."
     ],
     "specs": [
       [
-        "Input formats",
+        "Font sources",
+        "Installed font list (with browser permission), common font names, manually entered names, uploaded font files"
+      ],
+      [
+        "Upload formats",
         "One TTF, OTF, WOFF or WOFF2 font file"
       ],
       [
@@ -5752,7 +5792,7 @@
       ],
       [
         "Processing",
-        "Local browser FontFace API; no font upload"
+        "Local browser FontFace API and system font stacks; no font upload"
       ],
       [
         "Preview text",
@@ -5771,8 +5811,12 @@
     ],
     "faq": [
       {
-        "question": "Do I need to install the font first?",
-        "answer": "No. The font is registered only in this page and released when you clear it or leave."
+        "question": "Do I need to install the font on my computer first?",
+        "answer": "Not necessarily. Fonts already installed can be loaded and picked directly. If you only have a font file, upload it: the file is registered in this page only and released when you clear it or leave."
+      },
+      {
+        "question": "Why can’t I see the installed font list?",
+        "answer": "Enumerating installed fonts depends on the browser’s Local Font Access API, available mainly in Chrome and Edge, and requires a button click plus permission. Other browsers can use common font names, a manually typed name or an uploaded font file."
       },
       {
         "question": "Can I change font weight or variable font axes?",
@@ -5903,6 +5947,7 @@
   },
   "video_compress": {
     "settings_title": "Compression settings",
+    "preview_title": "Source preview",
     "drop_title": "Click or drop a video to upload",
     "drop_hint": "Supports MP4, WebM, MOV and more, up to 5 minutes and 300MB; all processing is local",
     "replace": "Replace video",
@@ -5945,6 +5990,7 @@
   },
   "video_trim": {
     "settings_title": "Trim settings",
+    "preview_title": "Source preview",
     "drop_title": "Click or drop a video to upload",
     "drop_hint": "Supports MP4, WebM, MOV and more, up to 5 minutes and 300MB; all processing is local",
     "replace": "Replace video",

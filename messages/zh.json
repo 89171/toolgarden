@@ -1442,7 +1442,7 @@
     "mind-map": "在线思维导图,思维导图制作,脑图工具,Markdown思维导图,网页脑图编辑器",
     "jwt": "JWT解析,JWT解码,JWT Token解析,JWT签名验证,查看JWT Payload,HS256校验,JWT在线解析,JWT Token解码,HS256签名验证,JWT调试工具",
     "audio-lyric-video": "MV生成器,歌词视频制作,MP3转MP4,LRC歌词视频,在线制作MV,歌词视频生成",
-    "font-preview": "字体预览,在线字体查看,TTF预览,OTF预览,WOFF预览",
+    "font-preview": "字体预览,在线字体查看,本机字体预览,系统字体查看,查看已安装字体,TTF预览,OTF预览,WOFF预览",
     "video-remove-watermark": "视频去水印,去除视频水印,视频水印消除,在线视频去水印,视频去logo,视频去水印免费",
     "video-to-gif": "视频转GIF,视频生成GIF,在线视频转GIF,MP4转GIF,GIF制作,视频截取动图",
     "video-compress": "视频压缩,视频压缩在线,免费视频压缩,压缩视频体积,MP4压缩,视频变小",
@@ -5621,7 +5621,7 @@
     },
     "font-preview": {
       "name": "字体预览",
-      "description": "上传 TTF、OTF、WOFF 或 WOFF2 字体，输入文字并实时预览，支持调节字号、行高和字距，浏览器本地处理。"
+      "description": "加载并选择电脑已安装的字体，或上传 TTF、OTF、WOFF、WOFF2 字体文件，输入文字实时预览排版，可调节字号、行高和字距，浏览器本地处理。"
     },
     "video-remove-watermark": {
       "name": "视频去水印",
@@ -5668,11 +5668,41 @@
   "font_preview": {
     "settings": "字体与文字",
     "clear": "清除字体",
-    "upload": "上传字体",
+    "source_label": "字体来源",
+    "source_system": "本机字体",
+    "source_upload": "上传字体",
+    "system_hint": "点击加载后，浏览器会请求读取电脑已安装字体的权限并列出字体清单；授权与字体数据只在本机使用。",
+    "scan": "加载本机字体",
+    "scan_again": "重新扫描",
+    "scan_idle": "尚未读取本机字体",
+    "scanning": "正在读取本机字体…",
+    "scan_ready": "已发现 {count} 款字体",
+    "scan_empty": "没有读取到字体，可重新扫描，或直接输入字体名称。",
+    "search": "搜索字体",
+    "search_placeholder": "按字体名、样式或 PostScript 名称搜索",
+    "search_clear": "清空搜索",
+    "font_count": "显示 {shown} / {total} 款",
+    "font_list_label": "本机字体列表",
+    "common_label": "常见字体名",
+    "common_placeholder": "选择一个常见字体名",
+    "custom_label": "直接输入字体名",
+    "custom_placeholder": "例如 PingFang SC",
+    "custom_apply": "应用",
+    "common_hint": "浏览器不支持枚举时，可手动输入或选择字体名称；系统未安装该名称时会回退到默认字体。",
+    "upload": "选择字体文件",
     "formats": "TTF / OTF / WOFF / WOFF2，最大 30 MB",
     "loading": "正在加载字体…",
     "loaded": "已加载：{name}",
-    "no_font": "尚未加载字体",
+    "no_font": "尚未选择字体",
+    "current_font": "当前字体：{name}",
+    "file_label": "字体文件：{name}",
+    "source_badge": {
+      "system": "本机字体",
+      "fallback": "系统字体栈",
+      "manual": "指定字体名",
+      "upload": "上传文件"
+    },
+    "fallback_note": "该字体文件无法直接读取，已改用系统字体栈按字体名渲染。",
     "text": "预览文字",
     "placeholder": "输入想要预览的文字",
     "reset_text": "恢复示例文字",
@@ -5680,26 +5710,32 @@
     "size": "字号：{value} px",
     "line_height": "行高：{value}",
     "spacing": "字距：{value} px",
-    "privacy": "字体与文字仅在当前浏览器内处理，不上传，也不会安装到系统。",
+    "privacy": "字体与文字仅在当前浏览器内处理，不上传，也不会安装到系统；读取本机字体清单需要浏览器授权。",
     "preview": "实时预览",
-    "fallback": "字体未包含的字符可能由系统字体补齐；能显示字符不代表上传字体包含该字符。",
-    "empty_preview": "上传字体后，在这里查看文字效果。",
+    "fallback": "字体未包含的字符可能由系统字体补齐；能显示字符不代表该字体包含该字符。",
+    "empty_preview": "选择本机字体或上传字体后，在这里查看文字效果。",
     "errors": {
       "empty": "字体文件为空，请选择其他文件。",
       "format": "请选择 TTF、OTF、WOFF 或 WOFF2 字体。",
       "size": "字体文件不能超过 30 MB。",
       "load": "字体加载失败，文件可能已损坏或不受当前浏览器支持。"
+    },
+    "local_errors": {
+      "unsupported": "当前浏览器不支持读取本机字体清单，请使用最新版 Chrome 或 Edge；也可以直接输入字体名或上传字体文件。",
+      "insecure": "读取本机字体需要安全上下文，请通过 HTTPS 或 localhost 打开此页面。",
+      "permission": "字体读取权限被拒绝，或需要在点击按钮后触发，请重试并允许浏览器提示；也可以直接输入字体名。",
+      "failed": "读取本机字体失败，请重试，或改用直接输入字体名、上传字体文件。"
     }
   },
   "font_preview_content": {
     "overview": [
-      "无需安装字体即可查看指定文字的实际排版效果。选择本地字体后，预览区使用该字体渲染文字，适合核对标题、正文和数字的外观。",
-      "预览由当前浏览器的字体渲染引擎完成。字号、行高和字距可以独立调整；切换字体时保留输入文字和排版设置，便于用同一段内容比较不同字体。"
+      "无需安装字体即可查看指定文字的实际排版效果。可以加载电脑里已安装的字体并从中挑选，也可以上传字体文件，预览区会用选中的字体渲染标题、正文和数字。",
+      "本机字体清单可按字体名、样式或 PostScript 名称搜索；预览由当前浏览器的字体渲染引擎完成，字号、行高和字距可独立调整，切换字体时保留输入文字和排版设置。"
     ],
     "steps": [
       [
         "选择字体",
-        "上传不超过 30 MB 的 TTF、OTF、WOFF 或 WOFF2 文件，等待加载完成。"
+        "点击加载本机字体并允许浏览器授权，从清单中搜索并点选一款字体；也可以切换到上传字体，选择不超过 30 MB 的 TTF、OTF、WOFF 或 WOFF2 文件。"
       ],
       [
         "输入文字",
@@ -5726,12 +5762,16 @@
     ],
     "notes": [
       "缺失字形可能由系统字体补齐，本工具不验证字符覆盖范围。",
-      "字体加载不会安装到操作系统；刷新页面后需要重新选择文件。",
-      "渲染外观受操作系统和浏览器影响；预览不代表打印或设计软件中的最终效果。"
+      "读取本机字体清单依赖浏览器的 Local Font Access API，主要在 Chrome 和 Edge 可用；其它浏览器可直接输入字体名或上传字体文件。",
+      "字体不会安装到系统，也不会上传；渲染外观受操作系统和浏览器影响，预览不代表打印或设计软件中的最终效果。"
     ],
     "specs": [
       [
-        "输入格式",
+        "字体来源",
+        "本机已安装字体清单（需浏览器授权）、常见字体名、手动输入名称、上传字体文件"
+      ],
+      [
+        "上传格式",
         "TTF、OTF、WOFF、WOFF2 单个字体文件"
       ],
       [
@@ -5752,7 +5792,7 @@
       ],
       [
         "处理位置",
-        "浏览器本地 FontFace API，不上传字体"
+        "浏览器本地 FontFace 与系统字体栈，不上传字体"
       ],
       [
         "预览内容",
@@ -5771,8 +5811,12 @@
     ],
     "faq": [
       {
-        "question": "需要先把字体安装到电脑吗？",
-        "answer": "不需要，上传的字体只注册到当前页面，清除或离开页面时释放。"
+        "question": "需要先把字体安装到电脑才能预览吗？",
+        "answer": "不必须。已安装的字体可以直接加载并选择；只有字体文件本身时，上传即可预览，文件只注册到当前页面，清除或离开页面时释放。"
+      },
+      {
+        "question": "为什么看不到本机字体列表？",
+        "answer": "枚举本机字体依赖浏览器的 Local Font Access API，目前主要在 Chrome、Edge 提供，并需要点击按钮触发和授权。其它浏览器可使用常见字体名、手动输入字体名或上传字体文件。"
       },
       {
         "question": "可以调节字体粗细或可变字体轴吗？",
@@ -5903,6 +5947,7 @@
   },
   "video_compress": {
     "settings_title": "视频压缩设置",
+    "preview_title": "源视频预览",
     "drop_title": "点击或拖拽视频上传",
     "drop_hint": "支持 MP4、WebM、MOV 等常见格式，最长 5 分钟、最大 300MB，所有处理都在本地完成",
     "replace": "更换视频",
@@ -5945,6 +5990,7 @@
   },
   "video_trim": {
     "settings_title": "视频截取设置",
+    "preview_title": "源视频预览",
     "drop_title": "点击或拖拽视频上传",
     "drop_hint": "支持 MP4、WebM、MOV 等常见格式，最长 5 分钟、最大 300MB，所有处理都在本地完成",
     "replace": "更换视频",

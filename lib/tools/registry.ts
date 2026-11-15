@@ -875,7 +875,7 @@ export const toolRegistry: ToolMeta[] = [
   {
     id: 'font-preview',
     name: '字体预览',
-    description: '上传 TTF、OTF、WOFF 或 WOFF2 字体，输入文字并实时预览排版效果',
+    description: '加载并选择电脑已安装的字体，或上传 TTF、OTF、WOFF、WOFF2 字体文件，实时预览文字排版效果',
     path: '/other/font-preview',
     icon: 'Aa',
     category: 'format',
