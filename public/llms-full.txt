@@ -89,8 +89,8 @@ Canonical examples:
 - Category: Format / 格式化
 - Icon label: `Aa`
 - Featured: no
-- English description: Browse and pick fonts installed on your computer, or upload a TTF, OTF, WOFF or WOFF2 file, then preview your own text with adjustable size, line height and spacing, locally in your browser.
-- Chinese description: 加载并选择电脑已安装的字体，或上传 TTF、OTF、WOFF、WOFF2 字体文件，输入文字实时预览排版，可调节字号、行高和字距，浏览器本地处理。
+- English description: Browse local fonts or upload TTF, OTF, WOFF and WOFF2 files, then preview text with adjustable size, line height and spacing, locally in your browser.
+- Chinese description: 选择本机已安装字体或上传字体文件，实时预览文字排版，可调节字号、行高与字距，支持 TTF、OTF、WOFF、WOFF2 格式，浏览器本地处理，无需上传或安装。
 - English URL: https://toolgarden.xyz/en/other/font-preview
 - Chinese URL: https://toolgarden.xyz/zh/other/font-preview
 

@@ -5621,7 +5621,7 @@
     },
     "font-preview": {
       "name": "Font Preview",
-      "description": "Browse and pick fonts installed on your computer, or upload a TTF, OTF, WOFF or WOFF2 file, then preview your own text with adjustable size, line height and spacing, locally in your browser."
+      "description": "Browse local fonts or upload TTF, OTF, WOFF and WOFF2 files, then preview text with adjustable size, line height and spacing, locally in your browser."
     },
     "video-remove-watermark": {
       "name": "Video Watermark Remover",
