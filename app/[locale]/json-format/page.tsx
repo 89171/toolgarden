@@ -39,6 +39,7 @@ export default function JsonFormatPage() {
   const [activeNodeId, setActiveNodeId] = useState<string | null>(null);
   const [allExpanded, setAllExpanded] = useState(true);
   const [outputMode, setOutputMode] = useState<OutputMode>('tree');
+  const [inputCollapsed, setInputCollapsed] = useState(false);
   const autoFormatTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const cancelAutoFormat = useCallback(() => {
@@ -113,10 +114,23 @@ export default function JsonFormatPage() {
       <Button onClick={handleUnicodeDecode}>{t('uni_decode')}</Button>
       <Button variant="secondary" onClick={handleClear}>{tc('clear')}</Button>
       <Button variant="secondary" onClick={handleExample}>{tc('example')}</Button>
+      <Button
+        variant="secondary"
+        onClick={() => setInputCollapsed(true)}
+        className="hidden lg:inline-flex"
+        title={t('collapse_input')}
+      >
+        {t('collapse_input')}
+      </Button>
     </>
   );
   const outputActions = (
     <>
+      {inputCollapsed && (
+        <Button variant="secondary" onClick={() => setInputCollapsed(false)} title={t('expand_input')}>
+          {t('expand_input')}
+        </Button>
+      )}
       <Button onClick={handleCopy} disabled={!output}>{copied ? tc('copied') : tc('copy')}</Button>
       <Button onClick={handleDownload} disabled={!output}>{tc('download')}</Button>
       {outputMode === 'tree' && (
@@ -130,12 +144,16 @@ export default function JsonFormatPage() {
 
   return (
     <ToolLayout toolId="json-format" content={jsonFormatContent}>
-      <div className="flex-grow grid grid-cols-1 lg:grid-cols-2 gap-6 min-h-0">
-        <Panel title={t('input_title')} actions={inputActions} className="min-h-64 lg:min-h-0">
-          <textarea value={input} onChange={(e) => setInput(e.target.value)}
-            className="w-full flex-grow p-3 border border-border-input rounded focus:outline-none focus:ring-2 focus:ring-action resize-none font-mono text-sm bg-surface-raised text-content-secondary"
-            placeholder={t('placeholder')} />
-        </Panel>
+      <div
+        className={`flex-grow grid grid-cols-1 gap-6 min-h-0 ${inputCollapsed ? '' : 'lg:grid-cols-2'}`}
+      >
+        {!inputCollapsed && (
+          <Panel title={t('input_title')} actions={inputActions} className="min-h-64 lg:min-h-0">
+            <textarea value={input} onChange={(e) => setInput(e.target.value)}
+              className="w-full flex-grow p-3 border border-border-input rounded focus:outline-none focus:ring-2 focus:ring-action resize-none font-mono text-sm bg-surface-raised text-content-secondary"
+              placeholder={t('placeholder')} />
+          </Panel>
+        )}
         <Panel title={t('output_title')} actions={outputActions} className="min-h-64 lg:min-h-0">
           <div className="border border-border-input rounded flex-grow p-3 bg-surface-raised overflow-auto">
             {error ? <div className="flex items-center justify-center h-full text-syntax-null text-sm">{error}</div>

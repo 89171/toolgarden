@@ -4546,6 +4546,8 @@
       "description": "格式化、压缩并校验 JSON / JSONC / JSON5，支持注释、尾逗号、树形展示与节点增删，浏览器本地处理，无需上传。",
       "input_title": "输入 JSON",
       "output_title": "输出结果",
+      "collapse_input": "收起输入",
+      "expand_input": "展开输入",
       "format": "格式化",
       "minify": "压缩",
       "url_encode": "URL 编码",

@@ -99,39 +99,43 @@ export const JsonNode: React.FC<JsonNodeProps> = ({
         }
       }}
     >
-      <div className="flex items-center">
-        <div className="flex items-center">
+      <div className="flex min-w-0 items-start">
+        <div className="flex min-w-0 flex-1 items-start">
           {isObject ? (
             <>
               <button
                 onClick={toggleExpand}
-                className="w-6 h-6 inline-flex items-center justify-center text-content-muted hover:text-content focus:outline-none mr-1"
+                className="w-6 h-6 inline-flex shrink-0 items-center justify-center text-content-muted hover:text-content focus:outline-none mr-1"
               >
                 <span className="text-xs">{isExpanded ? '▼' : '▶'}</span>
               </button>
-              {keyName !== undefined && <span className="text-syntax-key">&quot;{keyName}&quot;: </span>}
-              <span className="text-syntax-key">{isArray ? '[' : '{'}</span>
-              {!isExpanded && (
-                <>
-                  <span className="text-content-muted mx-1">....</span>
-                  <span className="text-syntax-key">{isArray ? ']' : '}'}</span>
-                  <span className="text-syntax-comment text-xs ml-1">
-                    {`// ${isArray ? (data as unknown[]).length : Object.keys(data as object).length} items`}
-                  </span>
-                </>
-              )}
+              <div className="min-w-0 flex-1 whitespace-pre-wrap break-all leading-6">
+                {keyName !== undefined && <span className="text-syntax-key">&quot;{keyName}&quot;: </span>}
+                <span className="text-syntax-key">{isArray ? '[' : '{'}</span>
+                {!isExpanded && (
+                  <>
+                    <span className="text-content-muted mx-1">....</span>
+                    <span className="text-syntax-key">{isArray ? ']' : '}'}</span>
+                    <span className="text-syntax-comment text-xs ml-1">
+                      {`// ${isArray ? (data as unknown[]).length : Object.keys(data as object).length} items`}
+                    </span>
+                  </>
+                )}
+              </div>
             </>
           ) : (
             <>
-              <div className="w-6 h-6 mr-1" />
-              {keyName !== undefined && <span className="text-syntax-key">&quot;{keyName}&quot;: </span>}
-              {renderPrimitive(data)}
+              <div className="w-6 h-6 mr-1 shrink-0" />
+              <div className="min-w-0 flex-1 whitespace-pre-wrap break-all leading-6">
+                {keyName !== undefined && <span className="text-syntax-key">&quot;{keyName}&quot;: </span>}
+                {renderPrimitive(data)}
+              </div>
             </>
           )}
         </div>
 
         {isActive && isObject && (
-          <div className="absolute right-0 top-0 z-10 flex gap-1 rounded bg-surface-raised shadow-sm">
+          <div className="absolute right-0 top-0 z-10 flex shrink-0 gap-1 rounded bg-surface-raised shadow-sm">
             <Button variant="secondary" onClick={copyNode} title={actionLabels.copy}>
               {actionLabels.copy}
             </Button>
@@ -148,7 +152,7 @@ export const JsonNode: React.FC<JsonNodeProps> = ({
       </div>
 
       {isObject && isExpanded && (
-        <div className="ml-4 mt-1 border-l-2 border-border-base pl-2">
+        <div className="ml-4 mt-1 min-w-0 border-l-2 border-border-base pl-2">
           {isArray
             ? (data as unknown[]).map((item, index) => (
                 <JsonNode
@@ -181,8 +185,8 @@ export const JsonNode: React.FC<JsonNodeProps> = ({
                   actionLabels={actionLabels}
                 />
               ))}
-          <div className="flex items-center">
-            <div className="w-6 h-6 mr-1" />
+          <div className="flex items-start">
+            <div className="w-6 h-6 mr-1 shrink-0" />
             <span className="text-syntax-key">{isArray ? ']' : '}'}</span>
           </div>
         </div>

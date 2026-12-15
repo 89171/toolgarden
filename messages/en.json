@@ -4546,6 +4546,8 @@
       "description": "Free online JSON / JSONC / JSON5 formatter to format, minify, and validate data with comments, trailing commas, tree view, and node operations",
       "input_title": "Input JSON",
       "output_title": "Output",
+      "collapse_input": "Collapse Input",
+      "expand_input": "Expand Input",
       "format": "Format",
       "minify": "Minify",
       "url_encode": "URL Encode",
