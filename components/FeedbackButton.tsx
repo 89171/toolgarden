@@ -1,10 +1,52 @@
 'use client';
 
-import { useId, useState } from 'react';
+import { useId, useState, useSyncExternalStore } from 'react';
 import { useTranslations } from 'next-intl';
 import { SITE_CONTACT_EMAIL } from '@/lib/site/registry';
 
 type CopyStatus = 'idle' | 'copied' | 'failed';
+
+const DISMISSAL_KEY = 'toolgarden-feedback-hidden-until';
+const DISMISSAL_EVENT = 'toolgarden-feedback-dismissed';
+const ONE_WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+let memoryHiddenUntil = 0;
+
+function getHiddenUntil() {
+  try {
+    const saved = Number(window.localStorage.getItem(DISMISSAL_KEY));
+    return Number.isFinite(saved) ? Math.max(saved, memoryHiddenUntil) : memoryHiddenUntil;
+  } catch {
+    return memoryHiddenUntil;
+  }
+}
+
+function isFeedbackHidden() {
+  return getHiddenUntil() > Date.now();
+}
+
+function getServerHidden() {
+  return true;
+}
+
+function subscribeToDismissal(onChange: () => void) {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const update = () => {
+    clearTimeout(timer);
+    onChange();
+    const remaining = getHiddenUntil() - Date.now();
+    if (remaining > 0) timer = setTimeout(update, Math.min(remaining, ONE_WEEK_MS));
+  };
+  window.addEventListener('storage', update);
+  window.addEventListener('focus', update);
+  window.addEventListener(DISMISSAL_EVENT, update);
+  update();
+  return () => {
+    clearTimeout(timer);
+    window.removeEventListener('storage', update);
+    window.removeEventListener('focus', update);
+    window.removeEventListener(DISMISSAL_EVENT, update);
+  };
+}
 
 function fallbackCopy(text: string) {
   const textArea = document.createElement('textarea');
@@ -39,6 +81,19 @@ export function FeedbackButton() {
   const dialogDescriptionId = useId();
   const [isOpen, setIsOpen] = useState(false);
   const [copyStatus, setCopyStatus] = useState<CopyStatus>('idle');
+  const [isPaused, setIsPaused] = useState(false);
+  const isHidden = useSyncExternalStore(subscribeToDismissal, isFeedbackHidden, getServerHidden);
+  const prompts = [t('missing_tool'), t('tool_not_working'), t('suggestion')];
+
+  function dismissForOneWeek() {
+    memoryHiddenUntil = Date.now() + ONE_WEEK_MS;
+    try {
+      window.localStorage.setItem(DISMISSAL_KEY, String(memoryHiddenUntil));
+    } catch {
+      // Storage may be disabled; still dismiss for the current page session.
+    }
+    window.dispatchEvent(new Event(DISMISSAL_EVENT));
+  }
 
   async function openFeedbackDialog() {
     setIsOpen(true);
@@ -49,19 +104,55 @@ export function FeedbackButton() {
     setIsOpen(false);
   }
 
+  if (isHidden) return null;
+
   return (
     <>
-      <button
-        type="button"
-        aria-label={t('button_aria')}
-        className="fixed bottom-4 right-4 z-40 inline-flex h-11 items-center gap-2 rounded-lg border border-brand-border bg-brand-bg px-3 text-sm font-medium text-brand-fg shadow-lg transition-[background-color,border-color,transform,box-shadow] hover:-translate-y-0.5 hover:border-border-strong hover:bg-brand-bg-hover hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-strong sm:bottom-6 sm:right-6"
-        onClick={openFeedbackDialog}
+      <div
+        className="feedback-entry fixed bottom-4 right-4 z-40 inline-flex max-w-[calc(100vw-2rem)] items-center rounded-lg border border-brand-border bg-brand-bg text-brand-fg shadow-lg sm:bottom-6 sm:right-6"
+        data-paused={isPaused || isOpen}
       >
-        <span aria-hidden="true" className="font-mono text-xs font-semibold text-brand-tld">
-          @
-        </span>
-        <span>{t('button')}</span>
-      </button>
+        <button
+          type="button"
+          aria-label={t('dismiss_week')}
+          title={t('dismiss_week')}
+          className="absolute -right-1 -top-6 flex h-6 w-6 items-center justify-center rounded-full border border-border-base bg-surface-raised text-content-muted shadow-sm transition-colors hover:bg-surface-hover hover:text-content focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-strong"
+          onClick={dismissForOneWeek}
+        >
+          <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+            <path d="m3 3 6 6M9 3l-6 6" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          aria-label={t('button_aria')}
+          className="inline-flex h-11 items-center gap-2 rounded-l-lg px-3 text-sm font-medium transition-colors hover:bg-brand-bg-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-strong"
+          onClick={openFeedbackDialog}
+        >
+          <span aria-hidden="true" className="font-mono text-xs font-semibold text-brand-tld">
+            @
+          </span>
+          <span aria-hidden="true" className="block h-5 overflow-hidden">
+            <span className="feedback-prompt-track grid">
+              {[...prompts, prompts[0]].map((prompt, index) => (
+                <span key={index} className="col-start-1 h-5 whitespace-nowrap leading-5">
+                  {prompt}
+                </span>
+              ))}
+            </span>
+          </span>
+          <span className="shrink-0 border-l border-brand-border pl-2">{t('button')}</span>
+        </button>
+        <button
+          type="button"
+          aria-label={isPaused ? t('resume') : t('pause')}
+          aria-pressed={isPaused}
+          className="feedback-motion-control flex h-11 w-8 shrink-0 items-center justify-center rounded-r-lg border-l border-brand-border text-xs transition-colors hover:bg-brand-bg-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-strong"
+          onClick={() => setIsPaused((paused) => !paused)}
+        >
+          <span aria-hidden="true">{isPaused ? '▶' : 'Ⅱ'}</span>
+        </button>
+      </div>
 
       {isOpen ? (
         <div
