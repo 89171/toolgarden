@@ -3445,7 +3445,6 @@
     }
   },
   "feedback": {
-    "button": "反馈",
     "button_aria": "没有想要的工具、工具不好用或有建议？打开反馈窗口并复制邮箱",
     "missing_tool": "没有我想要的工具",
     "tool_not_working": "工具不好用",

@@ -3445,7 +3445,6 @@
     }
   },
   "feedback": {
-    "button": "Feedback",
     "button_aria": "Missing a tool, having trouble, or have a suggestion? Open feedback and copy email",
     "missing_tool": "Missing a tool?",
     "tool_not_working": "Tool not working?",

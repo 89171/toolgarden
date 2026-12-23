@@ -109,20 +109,9 @@ export function FeedbackButton() {
   return (
     <>
       <div
-        className="feedback-entry fixed bottom-4 right-4 z-40 inline-flex max-w-[calc(100vw-2rem)] items-center rounded-lg border border-brand-border bg-brand-bg text-brand-fg shadow-lg sm:bottom-6 sm:right-6"
+        className="feedback-entry group/feedback fixed bottom-4 right-4 z-40 inline-flex max-w-[calc(100vw-2rem)] items-center rounded-lg border border-brand-border bg-brand-bg text-brand-fg shadow-lg sm:bottom-6 sm:right-6"
         data-paused={isPaused || isOpen}
       >
-        <button
-          type="button"
-          aria-label={t('dismiss_week')}
-          title={t('dismiss_week')}
-          className="absolute -right-1 -top-6 flex h-6 w-6 items-center justify-center rounded-full border border-border-base bg-surface-raised text-content-muted shadow-sm transition-colors hover:bg-surface-hover hover:text-content focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-strong"
-          onClick={dismissForOneWeek}
-        >
-          <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-            <path d="m3 3 6 6M9 3l-6 6" />
-          </svg>
-        </button>
         <button
           type="button"
           aria-label={t('button_aria')}
@@ -141,7 +130,6 @@ export function FeedbackButton() {
               ))}
             </span>
           </span>
-          <span className="shrink-0 border-l border-brand-border pl-2">{t('button')}</span>
         </button>
         <button
           type="button"
@@ -151,6 +139,17 @@ export function FeedbackButton() {
           onClick={() => setIsPaused((paused) => !paused)}
         >
           <span aria-hidden="true">{isPaused ? '▶' : 'Ⅱ'}</span>
+        </button>
+        <button
+          type="button"
+          aria-label={t('dismiss_week')}
+          title={t('dismiss_week')}
+          className="pointer-events-none absolute -top-px -right-px z-10 flex h-6 w-6 translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-border-base bg-surface-raised text-content-muted opacity-0 shadow-sm transition-colors group-hover/feedback:pointer-events-auto group-hover/feedback:opacity-100 hover:bg-surface-hover hover:text-content focus-visible:pointer-events-auto focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-strong"
+          onClick={dismissForOneWeek}
+        >
+          <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+            <path d="m3 3 6 6M9 3l-6 6" />
+          </svg>
         </button>
       </div>
 
