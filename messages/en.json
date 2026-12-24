@@ -6335,6 +6335,11 @@
     "end": "End (seconds)",
     "text": "Caption text",
     "progress": "Current progress",
-    "export_warning": "Exporting a captioned MP4 reencodes the entire video. Long videos can take considerable time and memory; insufficient memory may cause failure or close the page. Keep this page open, or download SRT or VTT captions to avoid video reencoding."
+    "export_warning": "Exporting a captioned MP4 reencodes the entire video. Long videos can take considerable time and memory; insufficient memory may cause failure or close the page. Keep this page open, or download SRT or VTT captions to avoid video reencoding.",
+    "drop_title": "Drop a video here, or click to choose",
+    "drop_active": "Release to select video",
+    "drop_hint": "MP4, WebM, MOV and other videos, up to 300 MB. Drop another video to replace the current file.",
+    "single_video": "Please select one video at a time.",
+    "invalid_video": "Please choose a valid video file."
   }
 }

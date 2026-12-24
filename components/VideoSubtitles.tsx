@@ -8,11 +8,15 @@ import { exportSubtitle, type SubtitleCue } from '@/lib/utils/subtitle';
 import { validateVideoCaptions } from '@/lib/utils/video-subtitles';
 import { generateVideoCaptions, createCaptionOverlay } from '@/lib/utils/video-subtitles-browser';
 import { reencodeVideoToMp4 } from '@/lib/utils/video-reencode-browser';
+import { validateReencodeFile } from '@/lib/utils/video-reencode';
 import { videoSubtitlesContent } from '@/lib/tools/content/video-subtitles';
 
 export default function VideoSubtitles() {
   const t = useTranslations('video_subtitles');
   const [file, setFile] = useState<File | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const dragDepth = useRef(0);
+  const [isDragging, setIsDragging] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const trackRef = useRef<HTMLTrackElement>(null);
   const [cues, setCues] = useState<SubtitleCue[]>([]);
@@ -38,6 +42,17 @@ export default function VideoSubtitles() {
     }
     return () => URL.revokeObjectURL(next);
   }, [cues]);
+  function acceptFiles(files: FileList | null) {
+    if (busy || !files?.length) return;
+    if (files.length !== 1) { setError(t('single_video')); return; }
+    const selected = files[0];
+    const validation = validateReencodeFile(selected);
+    if (!validation.ok) {
+      setError(t(validation.code === 'file_too_large' ? 'limit' : 'invalid_video'));
+      return;
+    }
+    setFile(selected); setCues([]); setError(''); setProgress(0);
+  }
   async function generate() {
     if (!file || busy) return;
     setBusy(true); setError(''); setCues([]); setProgress(0);
@@ -66,7 +81,35 @@ export default function VideoSubtitles() {
   return <ToolLayout toolId="video-subtitles" content={videoSubtitlesContent}>
     <div className="space-y-5">
       <p className="text-content-muted">{t('notice')}</p>
-      <label className="block text-content">{t('choose')}<input className="mt-2 block w-full rounded border border-border-input bg-surface p-3" type="file" accept="video/*" disabled={busy} onChange={e => { setFile(e.target.files?.[0] ?? null); setCues([]); setError(''); }} /></label>
+      <input ref={inputRef} className="sr-only" type="file" tabIndex={-1} aria-label={t('choose')} accept="video/*,.mp4,.m4v,.mov,.webm,.mkv,.avi,.ogv,.3gp" disabled={busy} onChange={e => { acceptFiles(e.target.files); e.target.value = ''; }} />
+      <button
+        type="button"
+        aria-disabled={busy}
+        onClick={() => { if (!busy) inputRef.current?.click(); }}
+        onDragEnter={e => {
+          e.preventDefault();
+          if (busy || !e.dataTransfer.types.includes('Files')) return;
+          dragDepth.current++;
+          setIsDragging(true);
+        }}
+        onDragOver={e => { e.preventDefault(); e.dataTransfer.dropEffect = busy ? 'none' : 'copy'; }}
+        onDragLeave={e => {
+          e.preventDefault();
+          dragDepth.current = Math.max(0, dragDepth.current - 1);
+          if (!dragDepth.current) setIsDragging(false);
+        }}
+        onDrop={e => {
+          e.preventDefault();
+          dragDepth.current = 0;
+          setIsDragging(false);
+          acceptFiles(e.dataTransfer.files);
+        }}
+        className={`flex min-h-40 w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed p-6 text-center transition-colors aria-disabled:cursor-not-allowed aria-disabled:opacity-50 ${isDragging ? 'border-border-strong bg-surface-hover' : 'border-border-base bg-surface hover:border-border-strong hover:bg-surface-hover'}`}
+      >
+        <span className="font-semibold text-content">{t(isDragging ? 'drop_active' : 'drop_title')}</span>
+        <span className="text-sm text-content-muted">{t('drop_hint')}</span>
+        {file && <span className="max-w-full break-all text-sm text-content-secondary">{file.name}</span>}
+      </button>
       <div className="flex flex-wrap items-end gap-3">
         <label className="text-content">{t('language')}<select className="ml-2 rounded border border-border-input bg-surface p-2" value={language} disabled={busy} onChange={e => setLanguage(e.target.value as typeof language)}>{(['auto', 'zh', 'en'] as const).map(l => <option key={l} value={l}>{t(l)}</option>)}</select></label>
         <Button disabled={!file || busy} onClick={generate}>{t(busy ? 'busy' : 'generate')}</Button>
