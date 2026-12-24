@@ -8,7 +8,7 @@ export const videoCropContent = defineToolContent({
       '视频不会上传到任何服务器，处理全程在你的设备上完成，适合处理未发布的素材。',
     ],
     steps: [
-      ['上传视频', '支持 MP4、WebM、MOV 等常见格式，最长 5 分钟、最大 300MB。'],
+      ['上传视频', '支持 MP4、WebM、MOV 等常见格式，最大 300MB，无固定时长上限。'],
       ['拖拽确定裁剪区域', '拖动选区框整体移动，拖动手柄缩放；选中比例预设后，缩放会自动锁定比例。'],
       ['生成并下载', '输出只保留框内画面，分辨率与选区像素尺寸一致，完成后预览、下载。'],
     ],
@@ -22,7 +22,7 @@ export const videoCropContent = defineToolContent({
       '输出分辨率等于选区的像素尺寸，并做偶数对齐（H.264 要求），因此可能与拖拽值相差 1~2 像素。',
       '音轨完整保留原样；个别格式音轨处理失败时会输出无声视频并标注。',
     ],
-    specs: [['输出', 'H.264 MP4（AAC 音轨）'], ['选区', '自由拖拽 + 16:9 / 9:16 / 1:1 / 4:3 / 3:4 比例锁定'], ['输出尺寸', '选区像素尺寸，偶数对齐'], ['画质', '高 / 中 / 低三档，默认高档'], ['上限', '单文件 300MB、时长 5 分钟'], ['隐私', '全部处理在浏览器本地完成，视频不上传']],
+    specs: [['输出', 'H.264 MP4（AAC 音轨）'], ['选区', '自由拖拽 + 16:9 / 9:16 / 1:1 / 4:3 / 3:4 比例锁定'], ['输出尺寸', '选区像素尺寸，偶数对齐'], ['画质', '高 / 中 / 低三档，默认高档'], ['上限', '单文件 300MB，无固定时长上限'], ['隐私', '全部处理在浏览器本地完成，视频不上传']],
     faq: [
       { question: '裁剪框外的画面去哪了？', answer: '被完全丢弃。输出文件只包含选区内的像素，选区外的内容不会以任何形式保留在输出里，输出分辨率就是选区的像素尺寸。' },
       { question: '为什么输出尺寸和拖拽的选区差一两个像素？', answer: 'H.264 编码要求宽高都是偶数，选区会做偶数对齐，所以可能有 1~2 像素的取整误差。' },
@@ -40,7 +40,7 @@ export const videoCropContent = defineToolContent({
       'The video is never uploaded; everything runs on your device, which makes it suitable for unpublished material.',
     ],
     steps: [
-      ['Upload a video', 'Common formats such as MP4, WebM and MOV, up to 5 minutes and 300MB.'],
+      ['Upload a video', 'Common formats such as MP4, WebM and MOV, up to 300MB, with no fixed duration limit.'],
       ['Drag out the crop region', 'Drag the box to move it, drag a handle to resize it; with a ratio preset selected, resizing snaps to that ratio.'],
       ['Render and download', 'The output keeps only the region inside the box at the selection’s pixel size; preview and download when done.'],
     ],
@@ -54,7 +54,7 @@ export const videoCropContent = defineToolContent({
       'The output resolution equals the selection’s pixel size, aligned to even numbers (an H.264 requirement), so it may differ from the dragged value by 1–2 pixels.',
       'The audio track is kept as-is; if audio processing fails for some formats the export is silent and labeled as such.',
     ],
-    specs: [['Output', 'H.264 MP4 (AAC audio)'], ['Selection', 'Free dragging + 16:9 / 9:16 / 1:1 / 4:3 / 3:4 ratio locks'], ['Output size', 'Selection pixel size, even-aligned'], ['Quality', 'High / medium / low presets, high by default'], ['Limits', '300MB and 5 minutes per file'], ['Privacy', 'Everything runs locally in the browser; the video is never uploaded']],
+    specs: [['Output', 'H.264 MP4 (AAC audio)'], ['Selection', 'Free dragging + 16:9 / 9:16 / 1:1 / 4:3 / 3:4 ratio locks'], ['Output size', 'Selection pixel size, even-aligned'], ['Quality', 'High / medium / low presets, high by default'], ['Limits', '300MB per file, with no fixed duration limit'], ['Privacy', 'Everything runs locally in the browser; the video is never uploaded']],
     faq: [
       { question: 'What happens to the picture outside the crop box?', answer: 'It is discarded completely. The output contains only the pixels inside the selection, and its resolution equals the selection’s pixel size — nothing outside is kept in any form.' },
       { question: 'Why is the output size off by a pixel or two?', answer: 'H.264 requires even width and height, so the selection is even-aligned, which can round the value by 1–2 pixels.' },

@@ -27,7 +27,8 @@
       "zipping": "Packaging...",
       "processing": "Processing {current} / {total}",
       "select_multiple": "Select multiple files at once"
-    }
+    },
+    "video_processing_warning": "Before processing: longer videos and higher resolutions take more time and memory. Insufficient memory may cause processing to fail or close the page. Keep this page open. For large jobs, consider trimming the needed segment, lowering the resolution or processing in batches."
   },
   "privacy_trust": {
     "label": "Privacy by default",
@@ -1452,7 +1453,8 @@
     "video-convert": "convert video to mp4, mov to mp4, mkv to mp4, webm to mp4, video format converter, hevc to mp4 online, convert video to mp4 free, video converter without upload",
     "video-merge": "merge videos, combine videos online, join video clips, video merger, concatenate mp4, merge mp4 files, video joiner online",
     "video-rotate": "rotate video, flip video online, video mirror, fix sideways video, rotate mp4, flip video horizontally, rotate video online",
-    "video-frames": "video to frames, extract frames from video, video screenshot, frame extractor, mp4 to png, capture video stills, export video frames"
+    "video-frames": "video to frames, extract frames from video, video screenshot, frame extractor, mp4 to png, capture video stills, export video frames",
+    "video-subtitles": "auto video subtitles, Whisper video captions, burn subtitles, video to SRT"
   },
   "tool_faq": {
     "json-escape": {
@@ -3007,7 +3009,7 @@
         },
         {
           "question": "How long can a clip be?",
-          "answer": "Within the 5-minute and 300MB limits. Trimming only re-encodes the selected range, so cutting 10 seconds out of a long video processes as fast as a 10-second clip."
+          "answer": "There is no fixed duration limit; the file size limit is 300MB. Trimming only re-encodes the selected range, so cutting 10 seconds out of a long video processes as fast as a 10-second clip."
         },
         {
           "question": "Does the audio get cut too?",
@@ -3924,6 +3926,8 @@
     "meta_title": "ToolGarden Toolkit - Free Online JSON, Image, PDF, Text and QR Tools",
     "subtitle": "Free online tools that run locally in your browser; JSON, images, PDFs, text, QR codes, and subtitles. No upload, no sign-in.",
     "featured": "Popular tools",
+    "recent": "Recently used",
+    "recent_empty": "Tools you visit will appear here for quick access.",
     "all_tools": "All tools",
     "search_placeholder": "Search tools, formats, or tasks...",
     "search_results": "Search results",
@@ -5673,6 +5677,10 @@
     "video-frames": {
       "name": "Video Frame Extractor",
       "description": "Export still frames from a video in your browser: grab frames at timestamps or on a fixed interval as PNG or JPG, with ZIP download for batches, no upload."
+    },
+    "video-subtitles": {
+      "name": "Auto Video Subtitles",
+      "description": "Generate timed video captions locally with Whisper. Review text and timing, preview subtitles, and export SRT, VTT or an MP4 with permanent captions and the original audio."
     }
   },
   "redirect_page": {
@@ -5842,7 +5850,7 @@
   "video_remove_watermark": {
     "settings_title": "Video watermark settings",
     "drop_title": "Click or drop a video to upload",
-    "drop_hint": "Supports MP4, WebM, MOV and more, up to 5 minutes and 300MB; all processing is local",
+    "drop_hint": "Supports MP4, WebM, MOV and more, up to 300MB, with no fixed duration limit; all processing is local",
     "drop_action": "Choose a video",
     "replace": "Replace video",
     "local_note": "Only process videos you own or are authorized to edit. Decoding, reconstruction and encoding all happen locally; nothing is uploaded and data is cleared when the page closes.",
@@ -5893,7 +5901,6 @@
       "unsupported_input": "Unsupported file type. Choose a video such as MP4, WebM or MOV.",
       "unsupported_browser": "This browser does not support WebCodecs video encoding. Use a recent Chrome, Edge or Safari.",
       "file_too_large": "The video exceeds the {maxSize} limit. Trim or compress it first.",
-      "video_too_long": "The video exceeds the {maxDuration} limit. Cut the segment you need first.",
       "video_load_failed": "Failed to read the video; the codec may be unsupported or the file damaged.",
       "encode_failed": "Video encoding failed{detail}.",
       "canvas_context": "Could not create a canvas context. Please retry.",
@@ -5915,7 +5922,7 @@
       "privacy_q": "Do the video tools upload my files?",
       "privacy_a": "No. Every video tool decodes, processes and encodes locally, and the output is generated locally too; nothing is uploaded. A few AI modes download open-source models on first use, which the browser then usually caches.",
       "formats_q": "Which video formats are supported?",
-      "formats_a": "Common formats your browser can decode, such as MP4, WebM and MOV, up to 300MB and 5 minutes per file. Except the frame extractor, which outputs images, tools export an H.264 MP4 with the original audio re-added when possible.",
+      "formats_a": "Common formats your browser can decode, such as MP4, WebM and MOV, up to 300MB per file, with no fixed duration limit. Except the frame extractor, which outputs images, tools export an H.264 MP4 with the original audio re-added when possible.",
       "free_q": "Are the video tools free?",
       "free_a": "Yes. Everything runs in your own browser with no transcoding queue and no usage limits; speed depends on your device.",
       "quality_q": "Does processing reduce quality?",
@@ -5925,7 +5932,7 @@
   "video_to_gif": {
     "settings_title": "Video to GIF settings",
     "drop_title": "Click or drop a video to upload",
-    "drop_hint": "Supports MP4, WebM, MOV and more, up to 5 minutes and 300MB; all processing is local",
+    "drop_hint": "Supports MP4, WebM, MOV and more, up to 300MB, with no fixed duration limit; all processing is local",
     "replace": "Replace video",
     "local_note": "Only process videos you own or are authorized to edit. Frame sampling and quantization run entirely in your browser; nothing is uploaded.",
     "range_title": "Segment",
@@ -5952,7 +5959,6 @@
       "general": "Conversion failed. Retry or try another video.",
       "unsupported_input": "Unsupported file type. Choose a video such as MP4, WebM or MOV.",
       "file_too_large": "The video exceeds the {maxSize} limit. Trim or compress it first.",
-      "video_too_long": "The video exceeds the {maxDuration} limit. Cut the segment you need first.",
       "video_load_failed": "Failed to read the video; the codec may be unsupported or the file damaged.",
       "encode_failed": "GIF encoding failed{detail}.",
       "canvas_context": "Could not create a canvas context. Please retry.",
@@ -5964,7 +5970,7 @@
     "settings_title": "Compression settings",
     "preview_title": "Source preview",
     "drop_title": "Click or drop a video to upload",
-    "drop_hint": "Supports MP4, WebM, MOV and more, up to 5 minutes and 300MB; all processing is local",
+    "drop_hint": "Supports MP4, WebM, MOV and more, up to 300MB, with no fixed duration limit; all processing is local",
     "replace": "Replace video",
     "local_note": "Only process videos you own or are authorized to edit. Compression runs entirely in your browser; nothing is uploaded and data is cleared when the page closes.",
     "quality_title": "Quality preset",
@@ -5995,7 +6001,6 @@
       "unsupported_input": "Unsupported file type. Choose a video such as MP4, WebM or MOV.",
       "unsupported_browser": "This browser does not support WebCodecs video encoding. Use a recent Chrome, Edge or Safari.",
       "file_too_large": "The video exceeds the {maxSize} limit. Trim or compress it first.",
-      "video_too_long": "The video exceeds the {maxDuration} limit. Cut the segment you need first.",
       "video_load_failed": "Failed to read the video; the codec may be unsupported or the file damaged.",
       "encode_failed": "Video encoding failed{detail}.",
       "canvas_context": "Could not create a canvas context. Please retry.",
@@ -6007,7 +6012,7 @@
     "settings_title": "Trim settings",
     "preview_title": "Source preview",
     "drop_title": "Click or drop a video to upload",
-    "drop_hint": "Supports MP4, WebM, MOV and more, up to 5 minutes and 300MB; all processing is local",
+    "drop_hint": "Supports MP4, WebM, MOV and more, up to 300MB, with no fixed duration limit; all processing is local",
     "replace": "Replace video",
     "local_note": "Only process videos you own or are authorized to edit. Trimming runs entirely in your browser; nothing is uploaded.",
     "range_title": "Segment",
@@ -6034,7 +6039,6 @@
       "unsupported_input": "Unsupported file type. Choose a video such as MP4, WebM or MOV.",
       "unsupported_browser": "This browser does not support WebCodecs video encoding. Use a recent Chrome, Edge or Safari.",
       "file_too_large": "The video exceeds the {maxSize} limit. Trim or compress it first.",
-      "video_too_long": "The video exceeds the {maxDuration} limit. Cut the segment you need first.",
       "video_load_failed": "Failed to read the video; the codec may be unsupported or the file damaged.",
       "encode_failed": "Video encoding failed{detail}.",
       "canvas_context": "Could not create a canvas context. Please retry.",
@@ -6045,7 +6049,7 @@
   "video_crop": {
     "settings_title": "Crop settings",
     "drop_title": "Click or drop a video to upload",
-    "drop_hint": "Supports MP4, WebM, MOV and more, up to 5 minutes and 300MB; all processing is local",
+    "drop_hint": "Supports MP4, WebM, MOV and more, up to 300MB, with no fixed duration limit; all processing is local",
     "replace": "Replace video",
     "local_note": "Only process videos you own or are authorized to edit. Cropping runs entirely in your browser; nothing is uploaded.",
     "preview_title": "Crop preview",
@@ -6084,7 +6088,6 @@
       "unsupported_input": "Unsupported file type, please choose a video such as MP4, WebM or MOV.",
       "unsupported_browser": "This browser does not support WebCodecs video encoding; use a recent Chrome, Edge or Safari.",
       "file_too_large": "The video exceeds the {maxSize} limit; trim or compress it first.",
-      "video_too_long": "The video exceeds the {maxDuration} limit; cut the segment you need first.",
       "video_load_failed": "Failed to read the video; the encoding may be unsupported or the file damaged.",
       "encode_failed": "Video encoding failed{detail}.",
       "canvas_context": "Could not create a canvas context, please retry.",
@@ -6096,7 +6099,7 @@
   "video_convert": {
     "settings_title": "Convert settings",
     "drop_title": "Click or drop a video to upload",
-    "drop_hint": "Supports MP4, WebM, MOV, MKV and more, up to 5 minutes and 300MB; all processing is local",
+    "drop_hint": "Supports MP4, WebM, MOV, MKV and more, up to 300MB, with no fixed duration limit; all processing is local",
     "replace": "Replace video",
     "local_note": "Only process videos you own or are authorized to edit. Conversion runs entirely in your browser; nothing is uploaded.",
     "preview_title": "Source preview",
@@ -6124,7 +6127,6 @@
       "unsupported_input": "Unsupported file type, please choose a video such as MP4, WebM or MOV.",
       "unsupported_browser": "This browser does not support WebCodecs video encoding; use a recent Chrome, Edge or Safari.",
       "file_too_large": "The video exceeds the {maxSize} limit; trim or compress it first.",
-      "video_too_long": "The video exceeds the {maxDuration} limit; cut the segment you need first.",
       "video_load_failed": "Failed to read the video; the encoding may be unsupported or the file damaged.",
       "encode_failed": "Video encoding failed{detail}.",
       "canvas_context": "Could not create a canvas context, please retry.",
@@ -6167,8 +6169,6 @@
       "unsupported_input": "Unsupported file type, please choose videos such as MP4, WebM or MOV.",
       "unsupported_browser": "This browser does not support WebCodecs video encoding; use a recent Chrome, Edge or Safari.",
       "file_too_large": "A video exceeds the {maxSize} limit; trim or compress it first.",
-      "video_too_long": "A video exceeds the 5-minute limit; cut the segment you need first.",
-      "total_too_long": "The merged total exceeds the 15-minute limit; use fewer or shorter segments.",
       "too_few_files": "At least two videos are required to merge.",
       "too_many_files": "Up to {maxFiles} videos can be merged.",
       "total_too_large": "The files exceed the {maxSize} total limit; use fewer files.",
@@ -6181,7 +6181,7 @@
     "preview": "Video preview",
     "choose_video": "Choose or drop a video",
     "replace": "Replace video",
-    "file_hint": "Use an MP4, WebM, MOV, or another video your browser can play. Up to 5 minutes and 300 MB.",
+    "file_hint": "Use an MP4, WebM, MOV, or another video your browser can play. Up to 300 MB, with no fixed duration limit.",
     "local_note": "Your video and watermark image are processed in your browser.",
     "outline": "Black outline",
     "opacity": "Opacity",
@@ -6215,7 +6215,6 @@
     "errors": {
       "file_too_large": "The video exceeds {limit}. Compress or trim it first.",
       "unsupported_input": "Choose a video file such as MP4, WebM, or MOV.",
-      "video_too_long": "The video is longer than 5 minutes. Trim it to the portion you need first.",
       "video_load_failed": "Could not load the video. The file may be damaged or its codec may be unsupported.",
       "invalid_logo": "Could not load the watermark image. Choose a PNG, JPG, or WebP with supported dimensions.",
       "unsupported_browser": "This browser cannot encode this video as H.264. Try a recent version of Chrome, Edge, or Safari.",
@@ -6226,7 +6225,7 @@
   "video_rotate": {
     "settings_title": "Rotate / flip settings",
     "drop_title": "Click or drop a video to upload",
-    "drop_hint": "Supports MP4, WebM, MOV and more, up to 5 minutes and 300MB; all processing is local",
+    "drop_hint": "Supports MP4, WebM, MOV and more, up to 300MB, with no fixed duration limit; all processing is local",
     "replace": "Replace video",
     "local_note": "Only process videos you own or are authorized to edit. Rotation runs entirely in your browser; nothing is uploaded.",
     "preview_title": "Orientation preview",
@@ -6261,7 +6260,6 @@
       "unsupported_input": "Unsupported file type, please choose a video such as MP4, WebM or MOV.",
       "unsupported_browser": "This browser does not support WebCodecs video encoding; use a recent Chrome, Edge or Safari.",
       "file_too_large": "The video exceeds the {maxSize} limit; trim or compress it first.",
-      "video_too_long": "The video exceeds the {maxDuration} limit; cut the segment you need first.",
       "video_load_failed": "Failed to read the video; the encoding may be unsupported or the file damaged.",
       "encode_failed": "Video encoding failed{detail}.",
       "canvas_context": "Could not create a canvas context, please retry.",
@@ -6271,7 +6269,7 @@
   "video_frames": {
     "settings_title": "Extraction settings",
     "drop_title": "Click or drop a video to upload",
-    "drop_hint": "Supports MP4, WebM, MOV and more, up to 5 minutes and 300MB; all processing is local",
+    "drop_hint": "Supports MP4, WebM, MOV and more, up to 300MB, with no fixed duration limit; all processing is local",
     "replace": "Replace video",
     "local_note": "Only process videos you own or are authorized to edit. Frame extraction runs entirely in your browser; nothing is uploaded.",
     "preview_title": "Source preview",
@@ -6308,7 +6306,6 @@
       "unsupported_input": "Unsupported file type, please choose a video such as MP4, WebM or MOV.",
       "unsupported_browser": "This browser does not support the required video capabilities; use a recent Chrome, Edge or Safari.",
       "file_too_large": "The video exceeds the {maxSize} limit; trim or compress it first.",
-      "video_too_long": "The video exceeds the {maxDuration} limit; cut the segment you need first.",
       "video_load_failed": "Failed to read the video; the encoding may be unsupported or the file damaged.",
       "canvas_context": "Could not create a canvas context, please retry.",
       "encode_failed": "Frame encoding failed{detail}.",
@@ -6317,5 +6314,27 @@
       "too_many_moments": "Up to {maxMoments} timestamps are supported.",
       "cancelled": "Extraction cancelled."
     }
+  },
+  "video_subtitles": {
+    "choose": "Choose video",
+    "notice": "Processed locally. First use downloads a Whisper model. Up to 300 MB, with no fixed duration limit. Speech is transcribed sequentially in segments. Proofread the result.",
+    "language": "Speech language",
+    "auto": "Auto detect",
+    "zh": "Chinese",
+    "en": "English",
+    "generate": "Generate captions",
+    "busy": "Processing…",
+    "export": "Export captioned MP4",
+    "srt": "Download SRT",
+    "vtt": "Download VTT",
+    "error": "Processing failed. Check model connectivity, audio track and browser support, then retry.",
+    "empty": "No speech found. Check the audio track or select a language and retry.",
+    "limit": "Choose a video with audio and a valid duration, up to 300 MB.",
+    "captions": "Review captions",
+    "start": "Start (seconds)",
+    "end": "End (seconds)",
+    "text": "Caption text",
+    "progress": "Current progress",
+    "export_warning": "Exporting a captioned MP4 reencodes the entire video. Long videos can take considerable time and memory; insufficient memory may cause failure or close the page. Keep this page open, or download SRT or VTT captions to avoid video reencoding."
   }
 }

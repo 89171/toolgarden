@@ -11,7 +11,6 @@ import {
   isIdentityTransform,
   mapReencodeProgress,
   REENCODE_FRAMERATE,
-  REENCODE_MAX_DURATION_SECONDS,
   validateReencodeFile,
   AUDIO_BITRATE_BY_QUALITY,
   type ReencodeQuality,
@@ -793,10 +792,6 @@ export async function reencodeVideoToMp4(
     throwIfAborted(signal);
     onProgress?.({ stage: 'prepare', label: 'loading', percent: 2 });
     loaded = await loadVideoElement(file);
-
-    if (loaded.duration > REENCODE_MAX_DURATION_SECONDS) {
-      return createFailure('video_too_long');
-    }
 
     const range = trim ? clampTrimRange({ start: trim.start, end: trim.end, duration: loaded.duration }) : null;
     if (trim && !range) {

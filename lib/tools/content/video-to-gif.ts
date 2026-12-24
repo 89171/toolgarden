@@ -8,7 +8,7 @@ export const videoToGifContent = defineToolContent({
       '视频不会上传到任何服务器，逐帧采样与量化全部在你的设备上完成。',
     ],
     steps: [
-      ['上传视频', '支持 MP4、WebM、MOV 等常见格式，最长 5 分钟、最大 300MB。'],
+      ['上传视频', '支持 MP4、WebM、MOV 等常见格式，最大 300MB，无固定时长上限。'],
       ['选区间与参数', '拖动滑块截取片段，选择帧率与输出宽度：帧率越高、宽度越大，体积越大。'],
       ['生成并下载', '逐帧采样与量化需要一些时间，完成后可直接预览动图效果。'],
     ],
@@ -22,7 +22,7 @@ export const videoToGifContent = defineToolContent({
       'GIF 不含音轨；需要声音的内容请保留原视频或用其它工具处理。',
       '帧数上限 900 帧、单帧画幅有上限保护；片段过长时工具会自动降帧率以控制体积与耗时。',
     ],
-    specs: [['输出', 'GIF（每帧独立调色板量化）'], ['帧率', '8 / 12 / 15 fps 三档'], ['宽度', '240 / 360 / 480 px 三档，等比缩放'], ['上限', '源文件 300MB、时长 5 分钟、900 帧'], ['量化', 'gifenc 逐帧局部调色板，最多 256 色'], ['隐私', '全部处理在浏览器本地完成，视频不上传']],
+    specs: [['输出', 'GIF（每帧独立调色板量化）'], ['帧率', '8 / 12 / 15 fps 三档'], ['宽度', '240 / 360 / 480 px 三档，等比缩放'], ['上限', '源文件 300MB，无固定时长上限、900 帧'], ['量化', 'gifenc 逐帧局部调色板，最多 256 色'], ['隐私', '全部处理在浏览器本地完成，视频不上传']],
     faq: [
       { question: '为什么输出的 GIF 比原视频片段还大？', answer: 'GIF 对照片级内容的压缩效率远低于现代视频编码，大面积运动画面经常出现 GIF 更大的情况。降低帧率、缩小宽度、缩短片段都能显著减小体积；色块少的界面录屏则通常很小。' },
       { question: '转换后画面有色带或闪烁怎么办？', answer: '色带来自 256 色量化，属于格式限制；闪烁多与帧率过高或采样不均有关，可尝试降到 8fps 或换用 12fps。静态背景下的演示内容效果最好。' },
@@ -40,7 +40,7 @@ export const videoToGifContent = defineToolContent({
       'The video is never uploaded; sampling and quantization all happen on your device.',
     ],
     steps: [
-      ['Upload a video', 'Common formats such as MP4, WebM and MOV, up to 5 minutes and 300MB.'],
+      ['Upload a video', 'Common formats such as MP4, WebM and MOV, up to 300MB, with no fixed duration limit.'],
       ['Pick range and settings', 'Trim the segment with sliders, choose fps and output width: higher values mean bigger files.'],
       ['Render and download', 'Per-frame sampling and quantization take a moment; preview the loop when done.'],
     ],
@@ -54,7 +54,7 @@ export const videoToGifContent = defineToolContent({
       'GIF has no audio; keep the original video for sound or process it with another tool.',
       'Frame count is capped at 900 and frame size has a protective limit; long segments are automatically slowed in fps to control size and time.',
     ],
-    specs: [['Output', 'GIF (per-frame palette quantization)'], ['Frame rate', '8 / 12 / 15 fps presets'], ['Width', '240 / 360 / 480 px presets, aspect preserved'], ['Limits', '300MB and 5 minutes per source, 900 frames'], ['Quantization', 'gifenc with a local palette of up to 256 colors per frame'], ['Privacy', 'Everything runs locally in the browser; the video is never uploaded']],
+    specs: [['Output', 'GIF (per-frame palette quantization)'], ['Frame rate', '8 / 12 / 15 fps presets'], ['Width', '240 / 360 / 480 px presets, aspect preserved'], ['Limits', '300MB per source, no fixed duration limit; 900 output frames'], ['Quantization', 'gifenc with a local palette of up to 256 colors per frame'], ['Privacy', 'Everything runs locally in the browser; the video is never uploaded']],
     faq: [
       { question: 'Why is the GIF bigger than the video clip?', answer: 'GIF compresses photographic content far less efficiently than modern video codecs; wide-motion footage often ends up larger. Lower fps, smaller width and shorter segments all shrink it — UI recordings with flat colors usually stay tiny.' },
       { question: 'The GIF has banding or flicker — what can I do?', answer: 'Banding comes from 256-color quantization and is a format limit; flicker usually means fps is too high for the content. Try 8fps or switch to 12fps. Static-background demos work best.' },

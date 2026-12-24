@@ -509,6 +509,14 @@ export const toolRegistry: ToolMeta[] = [
     category: 'convert',
   },
   {
+    id: 'video-subtitles',
+    name: '视频自动字幕',
+    description: '使用 Whisper 在浏览器本地识别视频语音，校对时间轴字幕，导出 SRT、VTT 和带字幕 MP4。',
+    path: '/video/subtitles',
+    icon: 'CC',
+    category: 'convert',
+  },
+  {
     id: 'video-rotate',
     name: '视频旋转 / 翻转',
     description: '在浏览器本地把视频旋转 90°、180°、270° 或做水平、垂直翻转，修正手机竖拍方向，重编码为 MP4 并保留原音轨，文件不上传服务器。',

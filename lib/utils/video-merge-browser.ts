@@ -14,8 +14,6 @@ import {
   createMergedFilename,
   mapMergeProgress,
   validateMergeFiles,
-  MERGE_MAX_DURATION_SECONDS,
-  MERGE_MAX_TOTAL_DURATION_SECONDS,
   type VideoMergeProgress,
   type VideoMergeResult,
 } from './video-merge';
@@ -99,14 +97,7 @@ export async function mergeVideosToMp4(
     for (const file of files) {
       throwIfAborted(signal);
       const loaded = await loadVideoElement(file);
-      if (loaded.duration > MERGE_MAX_DURATION_SECONDS) {
-        return { ok: false, code: 'video_too_long' };
-      }
       videos.push(loaded);
-    }
-    const totalDuration = videos.reduce((sum, item) => sum + item.duration, 0);
-    if (totalDuration > MERGE_MAX_TOTAL_DURATION_SECONDS) {
-      return { ok: false, code: 'total_too_long' };
     }
 
     const outputSize = computeMergeOutputSize(videos);

@@ -49,11 +49,11 @@ export function parseSubtitleTime(value: string, format: SubtitleFormat): number
 }
 
 export function formatSrtTime(seconds: number): string {
-  const safe = Math.max(0, seconds);
-  const hours = Math.floor(safe / 3600);
-  const minutes = Math.floor((safe % 3600) / 60);
-  const wholeSeconds = Math.floor(safe % 60);
-  const millis = Math.round((safe - Math.floor(safe)) * 1000);
+  const totalMillis = Math.round(Math.max(0, seconds) * 1000);
+  const hours = Math.floor(totalMillis / 3600000);
+  const minutes = Math.floor((totalMillis % 3600000) / 60000);
+  const wholeSeconds = Math.floor((totalMillis % 60000) / 1000);
+  const millis = totalMillis % 1000;
 
   return [
     hours.toString().padStart(2, '0'),

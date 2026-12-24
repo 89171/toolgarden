@@ -11,7 +11,6 @@
 export type VideoGifErrorCode =
   | 'unsupported_input'
   | 'file_too_large'
-  | 'video_too_long'
   | 'unsupported_browser'
   | 'video_load_failed'
   | 'encode_failed'
@@ -47,8 +46,6 @@ export type VideoGifResult = VideoGifSuccess | VideoGifFailure;
 
 /** 单个文件大小上限：300MB */
 export const GIF_MAX_FILE_SIZE = 300 * 1024 * 1024;
-/** 单个视频时长上限：5 分钟 */
-export const GIF_MAX_DURATION_SECONDS = 300;
 /** 采样帧率档位 */
 export const GIF_FPS_OPTIONS = [8, 12, 15] as const;
 /** 输出宽度档位 */

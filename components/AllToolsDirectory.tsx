@@ -2,6 +2,7 @@
 
 import Link from '@/components/ui/AppLink';
 import { useMemo, useState } from 'react';
+import { useRecentTools } from '@/lib/hooks/useRecentTools';
 import type { ToolCardData } from '@/components/ToolDirectory';
 
 export interface AllToolsSection {
@@ -19,6 +20,8 @@ interface AllToolsDirectoryProps {
     searchResults: string;
     noResults: string;
     featured: string;
+    recent: string;
+    recentEmpty: string;
     expandMore: string;
     showLess: string;
     viewAllTemplate: string;
@@ -57,6 +60,12 @@ function ToolGrid({ tools }: { tools: ToolCardData[] }) {
 }
 
 export function AllToolsDirectory({ sections, featured, labels }: AllToolsDirectoryProps) {
+  const recentIds = useRecentTools();
+  const toolsById = new Map(sections.flatMap((section) => section.tools).map((tool) => [tool.id, tool]));
+  const recentTools = recentIds.flatMap((id) => {
+    const tool = toolsById.get(id);
+    return tool ? [tool] : [];
+  });
   const [query, setQuery] = useState('');
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const normalized = query.trim().toLocaleLowerCase();
@@ -111,6 +120,17 @@ export function AllToolsDirectory({ sections, featured, labels }: AllToolsDirect
         </section>
       ) : (
         <>
+          <section aria-labelledby="recent-tools-title">
+            <h2 id="recent-tools-title" className="mb-4 border-b border-border-subtle pb-2 text-xs font-semibold uppercase tracking-normal text-content-faint">
+              {labels.recent}
+            </h2>
+            {recentTools.length > 0 ? (
+              <ToolGrid tools={recentTools} />
+            ) : (
+              <p className="text-sm text-content-muted">{labels.recentEmpty}</p>
+            )}
+          </section>
+
           {featured.length > 0 && (
             <section>
               <h2 className="mb-4 border-b border-border-subtle pb-2 text-xs font-semibold uppercase tracking-normal text-content-faint">

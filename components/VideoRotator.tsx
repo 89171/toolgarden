@@ -13,7 +13,6 @@ import {
   normalizeVideoTransform,
   computeTransformedSize,
   isIdentityTransform,
-  REENCODE_MAX_DURATION_SECONDS,
   REENCODE_MAX_FILE_SIZE,
   type ReencodeQuality,
   type VideoReencodeProgress,
@@ -21,6 +20,7 @@ import {
   type VideoRotation,
   type VideoTransform,
 } from '@/lib/utils/video-reencode';
+import { VideoProcessingNotice } from '@/components/VideoProcessingNotice';
 import { ToolLayout } from '@/components/ToolLayout';
 import { videoRotateContent } from '@/lib/tools/content/video-rotate';
 
@@ -82,8 +82,6 @@ export default function VideoRotator() {
         return t('errors.unsupported_browser');
       case 'file_too_large':
         return t('errors.file_too_large', { maxSize: formatFileSize(REENCODE_MAX_FILE_SIZE) });
-      case 'video_too_long':
-        return t('errors.video_too_long', { maxDuration: REENCODE_MAX_DURATION_SECONDS });
       case 'video_load_failed':
         return t('errors.video_load_failed');
       case 'encode_failed':
@@ -320,6 +318,8 @@ export default function VideoRotator() {
               ))}
             </div>
           </fieldset>
+
+          <VideoProcessingNotice />
 
           <Button onClick={startProcessing} disabled={!canProcess} className="mt-1 w-full">
             {isProcessing ? t('processing') : t('apply')}

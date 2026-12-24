@@ -3,7 +3,6 @@ import { demuxMp4Video } from './mp4-demux';
 import {
   clampGifRange,
   createGifFilename,
-  GIF_MAX_DURATION_SECONDS,
   planGifFrames,
   validateGifSourceFile,
   type GifFps,
@@ -397,10 +396,6 @@ export async function convertVideoToGif(
     onProgress?.({ stage: 'prepare', label: 'loading', percent: 2 });
     const sourceFile = await ensureCompatibleSource(file, signal);
     loaded = await loadVideoElement(sourceFile);
-
-    if (loaded.duration > GIF_MAX_DURATION_SECONDS) {
-      return createFailure('video_too_long');
-    }
 
     const range = trim ? clampGifRange({ start: trim.start, end: trim.end, duration: loaded.duration }) : null;
     if (trim && !range) {

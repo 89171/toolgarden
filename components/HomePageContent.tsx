@@ -111,6 +111,8 @@ export function HomePageContent({ locale }: HomePageContentProps) {
             searchResults: m.home.search_results,
             noResults: m.home.no_results,
             featured: m.home.featured,
+            recent: m.home.recent,
+            recentEmpty: m.home.recent_empty,
             expandMore: m.home.expand_more,
             showLess: m.home.show_less,
             viewAllTemplate: m.home.view_all_in,

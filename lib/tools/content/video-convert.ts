@@ -8,7 +8,7 @@ export const videoConvertContent = defineToolContent({
       '视频不会上传到任何服务器，处理全程在你的设备上完成，适合处理未发布的素材。',
     ],
     steps: [
-      ['上传视频', '支持 MP4、WebM、MOV、MKV 等浏览器可解码的格式，最长 5 分钟、最大 300MB。'],
+      ['上传视频', '支持 MP4、WebM、MOV、MKV 等浏览器可解码的格式，最大 300MB，无固定时长上限。'],
       ['选择画质', '默认高档位、保持原分辨率；中低档位可明显减小输出体积。'],
       ['转换并下载', '重编码完成后预览、下载，输出文件可直接分享或继续剪辑。'],
     ],
@@ -22,7 +22,7 @@ export const videoConvertContent = defineToolContent({
       '源视频的画面编码（如 HEVC、AV1）浏览器能播就能转；个别编码转换失败时请先在播放器里确认视频可正常播放。',
       '音轨重编码为 AAC 并回填；个别格式回填失败时会输出无声视频并标注。',
     ],
-    specs: [['输出', 'H.264 MP4（AAC 音轨）'], ['画质', '高 / 中 / 低三档，默认高档原分辨率'], ['上限', '单文件 300MB、时长 5 分钟'], ['编码管线', 'WebCodecs 解码重编码 + ffmpeg.wasm 音轨回填'], ['音轨', '重编码为 AAC 并回填；个别格式失败时输出无声视频并标注'], ['隐私', '全部处理在浏览器本地完成，视频不上传']],
+    specs: [['输出', 'H.264 MP4（AAC 音轨）'], ['画质', '高 / 中 / 低三档，默认高档原分辨率'], ['上限', '单文件 300MB，无固定时长上限'], ['编码管线', 'WebCodecs 解码重编码 + ffmpeg.wasm 音轨回填'], ['音轨', '重编码为 AAC 并回填；个别格式失败时输出无声视频并标注'], ['隐私', '全部处理在浏览器本地完成，视频不上传']],
     faq: [
       { question: '和直接改扩展名有什么区别？', answer: '改扩展名只是换个名字，视频编码不变，不兼容的播放器照样打不开。本工具真正把画面重编码为 H.264、音轨重编码为 AAC，输出的是标准 MP4。' },
       { question: '会损失画质吗？', answer: '重编码会有轻微的二次压缩，默认高档位、保持原分辨率时通常难以察觉；选择中低档位可以明显减小体积，适合对画质要求不高的分享场景。' },
@@ -40,7 +40,7 @@ export const videoConvertContent = defineToolContent({
       'The video is never uploaded; everything runs on your device, which makes it suitable for unpublished material.',
     ],
     steps: [
-      ['Upload a video', 'Browser-decodable formats such as MP4, WebM, MOV and MKV, up to 5 minutes and 300MB.'],
+      ['Upload a video', 'Browser-decodable formats such as MP4, WebM, MOV and MKV, up to 300MB, with no fixed duration limit.'],
       ['Pick quality', 'High preset at original resolution by default; medium and low shrink the output noticeably.'],
       ['Convert and download', 'Preview and download the re-encoded file, ready to share or edit further.'],
     ],
@@ -54,7 +54,7 @@ export const videoConvertContent = defineToolContent({
       'Any picture codec the browser can play (HEVC, AV1 and so on) can be converted; if a conversion fails, first confirm the video plays in a player.',
       'Audio is re-encoded to AAC and muxed back; if muxing fails the export is silent and labeled as such.',
     ],
-    specs: [['Output', 'H.264 MP4 (AAC audio)'], ['Quality', 'High / medium / low presets, high at original resolution by default'], ['Limits', '300MB and 5 minutes per file'], ['Encoding pipeline', 'WebCodecs decode + re-encode, audio remuxed with ffmpeg.wasm'], ['Audio', 'Re-encoded to AAC and muxed back; failures export a silent video, labeled'], ['Privacy', 'Everything runs locally in the browser; the video is never uploaded']],
+    specs: [['Output', 'H.264 MP4 (AAC audio)'], ['Quality', 'High / medium / low presets, high at original resolution by default'], ['Limits', '300MB per file, with no fixed duration limit'], ['Encoding pipeline', 'WebCodecs decode + re-encode, audio remuxed with ffmpeg.wasm'], ['Audio', 'Re-encoded to AAC and muxed back; failures export a silent video, labeled'], ['Privacy', 'Everything runs locally in the browser; the video is never uploaded']],
     faq: [
       { question: 'How is this different from renaming the extension?', answer: 'Renaming only changes the label; the codec stays incompatible. This tool genuinely re-encodes the picture to H.264 and the audio to AAC, producing a standards-compliant MP4.' },
       { question: 'Will quality drop?', answer: 'Re-encoding adds slight second-generation compression. At the default high preset with the original resolution it is usually imperceptible; medium and low presets shrink files noticeably for casual sharing.' },

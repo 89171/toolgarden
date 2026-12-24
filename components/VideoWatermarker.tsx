@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { VideoProcessingNotice } from '@/components/VideoProcessingNotice';
 import { Button } from '@/components/ui/Button';
 import { Panel } from '@/components/ui/Panel';
 import { formatFileSize } from '@/lib/utils/image';
@@ -10,7 +11,7 @@ import { createVideoWatermarkOverlay, watchVideoWatermarkPreview, type VideoWate
 import { VIDEO_WATERMARK_POSITIONS, type VideoWatermarkSettings } from '@/lib/utils/video-add-watermark';
 import { reencodeVideoToMp4 } from '@/lib/utils/video-reencode-browser';
 import {
-  computeOutputSize, REENCODE_MAX_DURATION_SECONDS, REENCODE_MAX_FILE_SIZE, validateReencodeFile,
+  computeOutputSize, REENCODE_MAX_FILE_SIZE, validateReencodeFile,
   type ReencodeQuality, type VideoReencodeProgress, type VideoReencodeSuccess,
 } from '@/lib/utils/video-reencode';
 
@@ -182,8 +183,6 @@ export function VideoWatermarker() {
                     onLoadedMetadata={({ currentTarget: video }) => {
                       if (!Number.isFinite(video.duration) || video.duration <= 0 || !video.videoWidth || !video.videoHeight) {
                         setError(t('errors.video_load_failed'));
-                      } else if (video.duration > REENCODE_MAX_DURATION_SECONDS) {
-                        setError(t('errors.video_too_long'));
                       } else {
                         setMetadata({ width: video.videoWidth, height: video.videoHeight, duration: video.duration });
                       }
@@ -281,6 +280,7 @@ export function VideoWatermarker() {
             </label>
           </fieldset>
           <div className="mt-4 grid gap-2">
+            <VideoProcessingNotice />
             <Button type="button" size="md" disabled={!metadata || !drawOverlay || processing || (type === 'image' && loadingLogo)} onClick={exportVideo}>{t('export')}</Button>
             {progress && (
               <div className="grid gap-2">

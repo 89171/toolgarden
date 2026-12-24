@@ -37,7 +37,6 @@ export type VideoWatermarkErrorCode =
   | 'unsupported_browser'
   | 'unsupported_input'
   | 'file_too_large'
-  | 'video_too_long'
   | 'video_load_failed'
   | 'encode_failed'
   | 'canvas_context'
@@ -86,8 +85,6 @@ export interface VideoWatermarkPlan {
 
 /** 单个文件大小上限：300MB */
 export const MAX_VIDEO_FILE_SIZE = 300 * 1024 * 1024;
-/** 单个视频时长上限：5 分钟 */
-export const MAX_VIDEO_DURATION_SECONDS = 300;
 /** 时域采样数量下限 / 上限 */
 export const MIN_TIME_SAMPLES = 8;
 export const MAX_TIME_SAMPLES = 24;

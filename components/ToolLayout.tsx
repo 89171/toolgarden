@@ -1,5 +1,6 @@
 'use client';
-import React from 'react';
+import React, { useEffect } from 'react';
+import { recordRecentTool } from '@/lib/hooks/useRecentTools';
 import Link from '@/components/ui/AppLink';
 import { useTranslations, useLocale } from 'next-intl';
 import { getRelatedTools, getToolById } from '@/lib/tools/registry';
@@ -59,6 +60,10 @@ function shouldShowPrivacyTrust(toolId: string, toolPath?: string): boolean {
 }
 
 export const ToolLayout: React.FC<ToolLayoutProps> = ({ toolId, children, content }) => {
+  useEffect(() => {
+    recordRecentTool(toolId);
+  }, [toolId]);
+
   const t = useTranslations();
   const locale = useLocale();
   const tool = getToolById(toolId);

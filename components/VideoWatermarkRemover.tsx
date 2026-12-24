@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { VideoProcessingNotice } from '@/components/VideoProcessingNotice';
 import { ToolLayout } from '@/components/ToolLayout';
 import { Button } from '@/components/ui/Button';
 import { Panel } from '@/components/ui/Panel';
@@ -19,7 +20,6 @@ import {
 } from '@/lib/utils/image';
 import { removeVideoWatermark } from '@/lib/utils/video-watermark-browser';
 import {
-  MAX_VIDEO_DURATION_SECONDS,
   MAX_VIDEO_FILE_SIZE,
   type VideoWatermarkErrorCode,
   type VideoWatermarkProgress,
@@ -185,8 +185,6 @@ export function VideoWatermarkRemover() {
         return ti('errors.unsupported_input');
       case 'file_too_large':
         return ti('errors.file_too_large', { maxSize: `${Math.round(MAX_VIDEO_FILE_SIZE / 1024 / 1024)}MB` });
-      case 'video_too_long':
-        return ti('errors.video_too_long', { maxDuration: `${Math.round(MAX_VIDEO_DURATION_SECONDS / 60)} 分钟` });
       case 'video_load_failed':
         return ti('errors.video_load_failed');
       case 'encode_failed':
@@ -666,6 +664,7 @@ export function VideoWatermarkRemover() {
                   {error}
                 </p>
               ) : null}
+              <VideoProcessingNotice />
               <Button onClick={processVideo} disabled={!canProcess} className="w-full shrink-0">
                 {isProcessing ? ti('processing') : ti('apply')}
               </Button>

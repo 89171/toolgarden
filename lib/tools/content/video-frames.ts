@@ -8,7 +8,7 @@ export const videoFramesContent = defineToolContent({
       '视频不会上传到任何服务器，处理全程在你的设备上完成。',
     ],
     steps: [
-      ['上传视频', '支持 MP4、WebM、MOV 等常见格式，最长 5 分钟、最大 300MB。'],
+      ['上传视频', '支持 MP4、WebM、MOV 等常见格式，最大 300MB，无固定时长上限。'],
       ['选择抽帧方式', '「指定时间点」模式下播放到目标时刻点「添加当前时间」；「固定间隔」模式下拖动滑块设区间并输入间隔秒数。'],
       ['导出与下载', '输出 PNG 或 JPG；单帧点击下载，多帧可一键打包 ZIP。'],
     ],
@@ -22,7 +22,7 @@ export const videoFramesContent = defineToolContent({
       'PNG 无损但体积较大，JPG 体积小、适合批量导出；输出分辨率等于源视频分辨率。',
       '单次最多导出 50 帧：固定间隔模式下帧数超限时间隔会自动拉大以覆盖整个区间。',
     ],
-    specs: [['输出', 'PNG（无损）或 JPG（60% / 80% / 92% 质量可选）'], ['分辨率', '与源视频一致'], ['模式', '指定时间点（最多 20 个）或固定间隔'], ['数量', '单次最多 50 帧'], ['上限', '单文件 300MB、时长 5 分钟'], ['隐私', '全部处理在浏览器本地完成，视频不上传']],
+    specs: [['输出', 'PNG（无损）或 JPG（60% / 80% / 92% 质量可选）'], ['分辨率', '与源视频一致'], ['模式', '指定时间点（最多 20 个）或固定间隔'], ['数量', '单次最多 50 帧'], ['上限', '单文件 300MB，无固定时长上限'], ['隐私', '全部处理在浏览器本地完成，视频不上传']],
     faq: [
       { question: '截取的时间点准确吗？', answer: '精度约在一帧以内（30fps 视频约 33ms）。个别格式在非关键帧处 seek 会落在相邻帧，如需精确到某一帧可微调时间点重试。' },
       { question: '该选 PNG 还是 JPG？', answer: '需要无损归档或后续编辑选 PNG；批量导出步骤图、预览图选 JPG 更省空间，60%~92% 质量可选。' },
@@ -40,7 +40,7 @@ export const videoFramesContent = defineToolContent({
       'The video is never uploaded; everything runs on your device.',
     ],
     steps: [
-      ['Upload a video', 'Common formats such as MP4, WebM and MOV, up to 5 minutes and 300MB.'],
+      ['Upload a video', 'Common formats such as MP4, WebM and MOV, up to 300MB, with no fixed duration limit.'],
       ['Choose an extraction mode', 'In "timestamps" mode play to the target moment and click "add current time"; in "interval" mode set the range with sliders and type the spacing.'],
       ['Export and download', 'Output PNG or JPG; download single frames, or pack many into a ZIP in one click.'],
     ],
@@ -54,7 +54,7 @@ export const videoFramesContent = defineToolContent({
       'PNG is lossless but larger; JPG is compact for batch exports. Output resolution equals the source resolution.',
       'Up to 50 frames per run: in interval mode, exceeding the cap automatically widens the spacing to cover the whole range.',
     ],
-    specs: [['Output', 'PNG (lossless) or JPG (60% / 80% / 92% quality)'], ['Resolution', 'Same as the source video'], ['Modes', 'Timestamps (up to 20) or fixed interval'], ['Count', 'Up to 50 frames per run'], ['Limits', '300MB and 5 minutes per file'], ['Privacy', 'Everything runs locally in the browser; the video is never uploaded']],
+    specs: [['Output', 'PNG (lossless) or JPG (60% / 80% / 92% quality)'], ['Resolution', 'Same as the source video'], ['Modes', 'Timestamps (up to 20) or fixed interval'], ['Count', 'Up to 50 frames per run'], ['Limits', '300MB per file, with no fixed duration limit'], ['Privacy', 'Everything runs locally in the browser; the video is never uploaded']],
     faq: [
       { question: 'Are the timestamps accurate?', answer: 'To within about one frame (33ms at 30fps). Some codecs land on a neighboring frame when seeking off a keyframe; nudge the timestamp and retry if you need an exact frame.' },
       { question: 'PNG or JPG?', answer: 'Choose PNG for lossless archiving or further editing; choose JPG for batch step images and previews, with 60%–92% quality options.' },

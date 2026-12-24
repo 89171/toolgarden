@@ -35,6 +35,7 @@ export interface AudioProcessingSuccess {
 }
 
 export interface AudioTranscriptionSuccess {
+  chunks?: { text: string; timestamp: [number, number | null] }[];
   ok: true;
   text: string;
   durationMs: number;

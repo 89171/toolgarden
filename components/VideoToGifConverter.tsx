@@ -8,7 +8,6 @@ import { formatFileSize } from '@/lib/utils/image';
 import { convertVideoToGif } from '@/lib/utils/video-gif-browser';
 import {
   validateGifSourceFile,
-  GIF_MAX_DURATION_SECONDS,
   GIF_MAX_FILE_SIZE,
   GIF_FPS_OPTIONS,
   GIF_WIDTH_OPTIONS,
@@ -17,6 +16,7 @@ import {
   type VideoGifProgress,
   type VideoGifSuccess,
 } from '@/lib/utils/video-gif';
+import { VideoProcessingNotice } from '@/components/VideoProcessingNotice';
 import { ToolLayout } from '@/components/ToolLayout';
 import { videoToGifContent } from '@/lib/tools/content/video-to-gif';
 
@@ -75,8 +75,6 @@ export default function VideoToGifConverter() {
         return t('errors.unsupported_input');
       case 'file_too_large':
         return t('errors.file_too_large', { maxSize: formatFileSize(GIF_MAX_FILE_SIZE) });
-      case 'video_too_long':
-        return t('errors.video_too_long', { maxDuration: GIF_MAX_DURATION_SECONDS });
       case 'video_load_failed':
         return t('errors.video_load_failed');
       case 'encode_failed':
@@ -323,6 +321,8 @@ export default function VideoToGifConverter() {
               ))}
             </div>
           </fieldset>
+
+          <VideoProcessingNotice />
 
           <Button onClick={startProcessing} disabled={!canProcess} className="mt-1 w-full">
             {isProcessing ? t('processing') : t('apply')}

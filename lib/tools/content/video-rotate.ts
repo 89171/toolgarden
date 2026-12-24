@@ -8,7 +8,7 @@ export const videoRotateContent = defineToolContent({
       '视频不会上传到任何服务器，处理全程在你的设备上完成。',
     ],
     steps: [
-      ['上传视频', '支持 MP4、WebM、MOV 等常见格式，最长 5 分钟、最大 300MB。'],
+      ['上传视频', '支持 MP4、WebM、MOV 等常见格式，最大 300MB，无固定时长上限。'],
       ['旋转或翻转', '用左转 / 右转按钮按 90° 步进调整，或勾选水平 / 垂直翻转；预览实时反映效果。'],
       ['导出并下载', '重编码完成后预览、下载，方向已固化进画面。'],
     ],
@@ -22,7 +22,7 @@ export const videoRotateContent = defineToolContent({
       '输出画面重编码为 H.264，会有轻微的二次压缩；方向直接烧进像素，而不是写入旋转元数据，因此任何播放器都能正确显示。',
       '音轨保持原样回填，旋转不影响声音；个别格式音轨回填失败时会输出无声视频并标注。',
     ],
-    specs: [['输出', 'H.264 MP4（AAC 音轨）'], ['旋转', '0° / 90° / 180° / 270°，90° 步进'], ['翻转', '水平、垂直，可与旋转叠加'], ['画质', '高 / 中 / 低三档，默认高档'], ['上限', '单文件 300MB、时长 5 分钟'], ['隐私', '全部处理在浏览器本地完成，视频不上传']],
+    specs: [['输出', 'H.264 MP4（AAC 音轨）'], ['旋转', '0° / 90° / 180° / 270°，90° 步进'], ['翻转', '水平、垂直，可与旋转叠加'], ['画质', '高 / 中 / 低三档，默认高档'], ['上限', '单文件 300MB，无固定时长上限'], ['隐私', '全部处理在浏览器本地完成，视频不上传']],
     faq: [
       { question: '为什么选择烧进画面而不是写旋转元数据？', answer: '旋转元数据只有部分播放器会读取，老设备和剪辑软件经常忽略它。把方向直接画进每一帧，输出在任何地方显示都一致。' },
       { question: '旋转后文件尺寸会变吗？', answer: '旋转 90° / 270° 时画幅宽高互换（横 1920×1080 变竖 1080×1920），0° / 180° 尺寸不变。' },
@@ -40,7 +40,7 @@ export const videoRotateContent = defineToolContent({
       'The video is never uploaded; everything runs on your device.',
     ],
     steps: [
-      ['Upload a video', 'Common formats such as MP4, WebM and MOV, up to 5 minutes and 300MB.'],
+      ['Upload a video', 'Common formats such as MP4, WebM and MOV, up to 300MB, with no fixed duration limit.'],
       ['Rotate or flip', 'Use the left / right buttons for 90° steps, or check horizontal / vertical flip; the preview updates live.'],
       ['Export and download', 'Preview and download the re-encoded file with the orientation fixed.'],
     ],
@@ -54,7 +54,7 @@ export const videoRotateContent = defineToolContent({
       'The picture is re-encoded to H.264 with slight second-generation compression; the orientation is burned into the pixels rather than stored as rotation metadata, so every player displays it the same way.',
       'Audio is passed through untouched; if muxing fails for some formats the export is silent and labeled as such.',
     ],
-    specs: [['Output', 'H.264 MP4 (AAC audio)'], ['Rotation', '0° / 90° / 180° / 270°, in 90° steps'], ['Flip', 'Horizontal and vertical, combinable with rotation'], ['Quality', 'High / medium / low presets, high by default'], ['Limits', '300MB and 5 minutes per file'], ['Privacy', 'Everything runs locally in the browser; the video is never uploaded']],
+    specs: [['Output', 'H.264 MP4 (AAC audio)'], ['Rotation', '0° / 90° / 180° / 270°, in 90° steps'], ['Flip', 'Horizontal and vertical, combinable with rotation'], ['Quality', 'High / medium / low presets, high by default'], ['Limits', '300MB per file, with no fixed duration limit'], ['Privacy', 'Everything runs locally in the browser; the video is never uploaded']],
     faq: [
       { question: 'Why burn the orientation instead of writing rotation metadata?', answer: 'Only some players honor rotation metadata; older devices and editors often ignore it. Drawing the orientation into every frame makes the output display consistently everywhere.' },
       { question: 'Does the file size change after rotating?', answer: 'Rotating 90° / 270° swaps the frame dimensions (1920×1080 landscape becomes 1080×1920 portrait); 0° / 180° keeps the size unchanged.' },

@@ -11,7 +11,6 @@
  */
 
 import {
-  REENCODE_MAX_DURATION_SECONDS,
   REENCODE_MAX_FILE_SIZE,
   validateReencodeFile,
   type VideoReencodeErrorCode,
@@ -21,19 +20,14 @@ export type VideoMergeErrorCode =
   | VideoReencodeErrorCode
   | 'too_few_files'
   | 'too_many_files'
-  | 'total_too_large'
-  | 'total_too_long';
+  | 'total_too_large';
 
 /** 单个文件上限与截取/压缩一致 */
 export const MERGE_MAX_FILE_SIZE = REENCODE_MAX_FILE_SIZE;
-/** 单段视频时长上限 */
-export const MERGE_MAX_DURATION_SECONDS = REENCODE_MAX_DURATION_SECONDS;
 /** 最多合并的文件数：内存里要同时持有静音视频与各段音轨，数量过多容易 OOM */
 export const MERGE_MAX_FILES = 8;
 /** 合计体积上限（解码路径逐段读入内存，但最终 muxer 的 in-memory 输出受总量约束） */
 export const MERGE_MAX_TOTAL_SIZE = 600 * 1024 * 1024;
-/** 合并后的总时长上限 */
-export const MERGE_MAX_TOTAL_DURATION_SECONDS = 900;
 
 export interface VideoMergeProgress {
   stage: 'prepare' | 'render' | 'audio' | 'done';

@@ -13,7 +13,6 @@
 export type VideoReencodeErrorCode =
   | 'unsupported_input'
   | 'file_too_large'
-  | 'video_too_long'
   | 'unsupported_browser'
   | 'video_load_failed'
   | 'encode_failed'
@@ -56,8 +55,6 @@ export type VideoReencodeResult = VideoReencodeSuccess | VideoReencodeFailure;
 
 /** 单个文件大小上限：300MB（与视频去水印一致） */
 export const REENCODE_MAX_FILE_SIZE = 300 * 1024 * 1024;
-/** 单个视频时长上限：5 分钟 */
-export const REENCODE_MAX_DURATION_SECONDS = 300;
 /** 输出帧率固定 30，与去水印管线一致 */
 export const REENCODE_FRAMERATE = 30;
 /** 音轨码率档位（kbps）：高 / 中 / 低画质对应 */

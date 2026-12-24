@@ -27,7 +27,8 @@
       "zipping": "正在打包...",
       "processing": "正在处理第 {current} / {total} 个",
       "select_multiple": "可一次选择多个文件"
-    }
+    },
+    "video_processing_warning": "处理前请注意：视频越长、分辨率越高，处理越耗时，内存占用也越大，可能导致处理失败或页面关闭。请保持页面打开；长视频建议先截取所需片段、降低分辨率或分批处理。"
   },
   "privacy_trust": {
     "label": "默认保护隐私",
@@ -1452,7 +1453,8 @@
     "video-convert": "视频转MP4,MOV转MP4,MKV转MP4,WebM转MP4,视频格式转换,视频转换器在线,视频转MP4免费,HEVC转MP4,视频转码不上传",
     "video-merge": "视频合并,合并视频,多个视频合成一个,视频拼接,在线视频合并,视频拼接器,MP4合并,视频合并不上传",
     "video-rotate": "视频旋转,旋转视频,视频翻转,视频镜像,手机视频方向修正,视频旋转90度,视频翻转在线,视频旋转不上传",
-    "video-frames": "视频抽帧,视频截图,视频导出图片,视频截帧,按间隔截取视频帧,视频帧提取,MP4截图,视频截图工具,视频抽帧不上传"
+    "video-frames": "视频抽帧,视频截图,视频导出图片,视频截帧,按间隔截取视频帧,视频帧提取,MP4截图,视频截图工具,视频抽帧不上传",
+    "video-subtitles": "视频自动字幕, Whisper 视频字幕, 自动添加字幕, 视频转字幕"
   },
   "tool_faq": {
     "json-escape": {
@@ -3007,7 +3009,7 @@
         },
         {
           "question": "片段最长能有多长？",
-          "answer": "受总时长 5 分钟与 300MB 限制。截取只重编码选中区间，所以长视频里截 10 秒的处理速度和 10 秒短片一样快。"
+          "answer": "无固定时长上限，单文件最大 300MB。截取只重编码选中区间，所以长视频里截 10 秒的处理速度和 10 秒短片一样快。"
         },
         {
           "question": "声音会跟着一起截吗？",
@@ -3924,6 +3926,8 @@
     "meta_title": "ToolGarden 工具箱 - JSON、图片、PDF、文本、二维码在线工具",
     "subtitle": "在浏览器本地完成 JSON、图片、PDF、音频、文本、二维码和字幕等常见工具操作，文件不上传到服务器，无需登录，更安心保护隐私。",
     "featured": "常用工具",
+    "recent": "最近使用",
+    "recent_empty": "访问工具后会自动记录在这里，方便下次快速打开。",
     "all_tools": "全部工具",
     "search_placeholder": "搜索工具、格式或用途...",
     "search_results": "搜索结果",
@@ -5673,6 +5677,10 @@
     "video-frames": {
       "name": "视频抽帧截图",
       "description": "在浏览器本地从视频导出高清截图：按指定时间点或固定间隔抽帧，输出 PNG 或 JPG 图片，单帧直接下载，多帧自动打包成 ZIP，文件不上传服务器。"
+    },
+    "video-subtitles": {
+      "name": "视频自动字幕",
+      "description": "使用 Whisper 在浏览器本地自动识别视频语音，生成带时间轴的字幕。支持中英文识别、逐条校对文字与时间、预览字幕，并下载 SRT、VTT 或保留原音轨的带字幕 MP4，视频无需上传服务器。"
     }
   },
   "redirect_page": {
@@ -5842,7 +5850,7 @@
   "video_remove_watermark": {
     "settings_title": "视频去水印设置",
     "drop_title": "点击或拖拽视频上传",
-    "drop_hint": "支持 MP4、WebM、MOV 等常见格式，最长 5 分钟、最大 300MB，所有处理都在本地完成",
+    "drop_hint": "支持 MP4、WebM、MOV 等常见格式，最大 300MB，所有处理都在本地完成",
     "drop_action": "选择视频",
     "replace": "更换视频",
     "local_note": "请仅处理你拥有权利或已获授权修改的视频。视频在浏览器本地解码、重建和编码，不会上传到任何服务器，关闭页面后数据即被清除。",
@@ -5893,7 +5901,6 @@
       "unsupported_input": "不支持的文件类型，请选择 MP4、WebM、MOV 等视频文件。",
       "unsupported_browser": "当前浏览器不支持 WebCodecs 视频编码，请使用较新版本的 Chrome、Edge 或 Safari。",
       "file_too_large": "视频超过 {maxSize} 上限，请先裁剪或压缩。",
-      "video_too_long": "视频超过 {maxDuration} 上限，请先截取需要的片段。",
       "video_load_failed": "视频读取失败，可能是不支持的编码格式或损坏的文件。",
       "encode_failed": "视频编码失败{detail}。",
       "canvas_context": "无法创建画布上下文，请重试。",
@@ -5915,7 +5922,7 @@
       "privacy_q": "视频工具会上传我的视频吗？",
       "privacy_a": "不会。所有视频工具都在浏览器本地解码、处理和编码，输出也在本地生成，文件不会上传到任何服务器；个别 AI 模式首次使用会下载开源模型，之后通常被浏览器缓存。",
       "formats_q": "支持哪些视频格式？",
-      "formats_a": "支持 MP4、WebM、MOV 等浏览器能解码的常见格式，单文件上限 300MB、时长上限 5 分钟。除抽帧工具输出图片外，其余工具统一输出 H.264 MP4，并尽量回填原音轨。",
+      "formats_a": "支持 MP4、WebM、MOV 等浏览器能解码的常见格式，单文件上限 300MB，无固定时长上限。除抽帧工具输出图片外，其余工具统一输出 H.264 MP4，并尽量回填原音轨。",
       "free_q": "视频工具免费吗？",
       "free_a": "免费。所有处理都在你自己的浏览器里完成，没有转码队列也没有次数限制，速度取决于你的设备性能。",
       "quality_q": "处理后的画质有损失吗？",
@@ -5925,7 +5932,7 @@
   "video_to_gif": {
     "settings_title": "视频转 GIF 设置",
     "drop_title": "点击或拖拽视频上传",
-    "drop_hint": "支持 MP4、WebM、MOV 等常见格式，最长 5 分钟、最大 300MB，所有处理都在本地完成",
+    "drop_hint": "支持 MP4、WebM、MOV 等常见格式，最大 300MB，所有处理都在本地完成",
     "replace": "更换视频",
     "local_note": "请仅处理你拥有权利或已获授权修改的视频。逐帧采样与量化全部在浏览器本地完成，不会上传到任何服务器。",
     "range_title": "截取区间",
@@ -5952,7 +5959,6 @@
       "general": "转换失败，请重试或换一个视频。",
       "unsupported_input": "不支持的文件类型，请选择 MP4、WebM、MOV 等视频文件。",
       "file_too_large": "视频超过 {maxSize} 上限，请先裁剪或压缩。",
-      "video_too_long": "视频超过 {maxDuration} 上限，请先截取需要的片段。",
       "video_load_failed": "视频读取失败，可能是不支持的编码格式或损坏的文件。",
       "encode_failed": "GIF 编码失败{detail}。",
       "canvas_context": "无法创建画布上下文，请重试。",
@@ -5964,7 +5970,7 @@
     "settings_title": "视频压缩设置",
     "preview_title": "源视频预览",
     "drop_title": "点击或拖拽视频上传",
-    "drop_hint": "支持 MP4、WebM、MOV 等常见格式，最长 5 分钟、最大 300MB，所有处理都在本地完成",
+    "drop_hint": "支持 MP4、WebM、MOV 等常见格式，最大 300MB，所有处理都在本地完成",
     "replace": "更换视频",
     "local_note": "请仅处理你拥有权利或已获授权修改的视频。压缩全程在浏览器本地完成，不会上传到任何服务器，关闭页面后数据即被清除。",
     "quality_title": "画质档位",
@@ -5995,7 +6001,6 @@
       "unsupported_input": "不支持的文件类型，请选择 MP4、WebM、MOV 等视频文件。",
       "unsupported_browser": "当前浏览器不支持 WebCodecs 视频编码，请使用较新版本的 Chrome、Edge 或 Safari。",
       "file_too_large": "视频超过 {maxSize} 上限，请先裁剪或压缩。",
-      "video_too_long": "视频超过 {maxDuration} 上限，请先截取需要的片段。",
       "video_load_failed": "视频读取失败，可能是不支持的编码格式或损坏的文件。",
       "encode_failed": "视频编码失败{detail}。",
       "canvas_context": "无法创建画布上下文，请重试。",
@@ -6007,7 +6012,7 @@
     "settings_title": "视频截取设置",
     "preview_title": "源视频预览",
     "drop_title": "点击或拖拽视频上传",
-    "drop_hint": "支持 MP4、WebM、MOV 等常见格式，最长 5 分钟、最大 300MB，所有处理都在本地完成",
+    "drop_hint": "支持 MP4、WebM、MOV 等常见格式，最大 300MB，所有处理都在本地完成",
     "replace": "更换视频",
     "local_note": "请仅处理你拥有权利或已获授权修改的视频。截取全程在浏览器本地完成，不会上传到任何服务器。",
     "range_title": "截取区间",
@@ -6034,7 +6039,6 @@
       "unsupported_input": "不支持的文件类型，请选择 MP4、WebM、MOV 等视频文件。",
       "unsupported_browser": "当前浏览器不支持 WebCodecs 视频编码，请使用较新版本的 Chrome、Edge 或 Safari。",
       "file_too_large": "视频超过 {maxSize} 上限，请先裁剪或压缩。",
-      "video_too_long": "视频超过 {maxDuration} 上限，请先截取需要的片段。",
       "video_load_failed": "视频读取失败，可能是不支持的编码格式或损坏的文件。",
       "encode_failed": "视频编码失败{detail}。",
       "canvas_context": "无法创建画布上下文，请重试。",
@@ -6045,7 +6049,7 @@
   "video_crop": {
     "settings_title": "画面裁剪设置",
     "drop_title": "点击或拖拽视频上传",
-    "drop_hint": "支持 MP4、WebM、MOV 等常见格式，最长 5 分钟、最大 300MB，所有处理都在本地完成",
+    "drop_hint": "支持 MP4、WebM、MOV 等常见格式，最大 300MB，所有处理都在本地完成",
     "replace": "更换视频",
     "local_note": "请仅处理你拥有权利或已获授权修改的视频。裁剪全程在浏览器本地完成，不会上传到任何服务器。",
     "preview_title": "裁剪预览",
@@ -6084,7 +6088,6 @@
       "unsupported_input": "不支持的文件类型，请选择 MP4、WebM、MOV 等视频文件。",
       "unsupported_browser": "当前浏览器不支持 WebCodecs 视频编码，请使用较新版本的 Chrome、Edge 或 Safari。",
       "file_too_large": "视频超过 {maxSize} 上限，请先裁剪或压缩。",
-      "video_too_long": "视频超过 {maxDuration} 上限，请先截取需要的片段。",
       "video_load_failed": "视频读取失败，可能是不支持的编码格式或损坏的文件。",
       "encode_failed": "视频编码失败{detail}。",
       "canvas_context": "无法创建画布上下文，请重试。",
@@ -6096,7 +6099,7 @@
   "video_convert": {
     "settings_title": "视频转换设置",
     "drop_title": "点击或拖拽视频上传",
-    "drop_hint": "支持 MP4、WebM、MOV、MKV 等常见格式，最长 5 分钟、最大 300MB，所有处理都在本地完成",
+    "drop_hint": "支持 MP4、WebM、MOV、MKV 等常见格式，最大 300MB，所有处理都在本地完成",
     "replace": "更换视频",
     "local_note": "请仅处理你拥有权利或已获授权修改的视频。转换全程在浏览器本地完成，不会上传到任何服务器。",
     "preview_title": "源视频预览",
@@ -6124,7 +6127,6 @@
       "unsupported_input": "不支持的文件类型，请选择 MP4、WebM、MOV 等视频文件。",
       "unsupported_browser": "当前浏览器不支持 WebCodecs 视频编码，请使用较新版本的 Chrome、Edge 或 Safari。",
       "file_too_large": "视频超过 {maxSize} 上限，请先裁剪或压缩。",
-      "video_too_long": "视频超过 {maxDuration} 上限，请先截取需要的片段。",
       "video_load_failed": "视频读取失败，可能是不支持的编码格式或损坏的文件。",
       "encode_failed": "视频编码失败{detail}。",
       "canvas_context": "无法创建画布上下文，请重试。",
@@ -6167,8 +6169,6 @@
       "unsupported_input": "不支持的文件类型，请选择 MP4、WebM、MOV 等视频文件。",
       "unsupported_browser": "当前浏览器不支持 WebCodecs 视频编码，请使用较新版本的 Chrome、Edge 或 Safari。",
       "file_too_large": "单个视频超过 {maxSize} 上限，请先裁剪或压缩。",
-      "video_too_long": "单个视频超过 5 分钟上限，请先截取需要的片段。",
-      "total_too_long": "合并后的总时长超过 15 分钟上限，请减少片段数量或时长。",
       "too_few_files": "至少需要两个视频才能合并。",
       "too_many_files": "最多支持合并 {maxFiles} 个视频。",
       "total_too_large": "文件总体积超过 {maxSize} 上限，请减少文件数量。",
@@ -6181,7 +6181,7 @@
     "preview": "视频预览",
     "choose_video": "选择或拖入视频",
     "replace": "更换视频",
-    "file_hint": "支持浏览器可播放的 MP4、WebM、MOV 等视频，最长 5 分钟，最大 300 MB。",
+    "file_hint": "支持浏览器可播放的 MP4、WebM、MOV 等视频，最大 300 MB。",
     "local_note": "视频和水印图片都在浏览器本地处理。",
     "outline": "黑色描边",
     "opacity": "不透明度",
@@ -6215,7 +6215,6 @@
     "errors": {
       "file_too_large": "视频超过 {limit}，请先压缩或截取。",
       "unsupported_input": "请选择 MP4、WebM、MOV 等视频文件。",
-      "video_too_long": "视频超过 5 分钟，请先截取需要的片段。",
       "video_load_failed": "视频读取失败，文件可能已损坏或浏览器不支持这种编码。",
       "invalid_logo": "无法读取水印图片，请选择尺寸合适的 PNG、JPG 或 WebP。",
       "unsupported_browser": "当前浏览器不支持此视频的 H.264 编码，请尝试较新版本的 Chrome、Edge 或 Safari。",
@@ -6226,7 +6225,7 @@
   "video_rotate": {
     "settings_title": "旋转 / 翻转设置",
     "drop_title": "点击或拖拽视频上传",
-    "drop_hint": "支持 MP4、WebM、MOV 等常见格式，最长 5 分钟、最大 300MB，所有处理都在本地完成",
+    "drop_hint": "支持 MP4、WebM、MOV 等常见格式，最大 300MB，所有处理都在本地完成",
     "replace": "更换视频",
     "local_note": "请仅处理你拥有权利或已获授权修改的视频。旋转全程在浏览器本地完成，不会上传到任何服务器。",
     "preview_title": "方向预览",
@@ -6261,7 +6260,6 @@
       "unsupported_input": "不支持的文件类型，请选择 MP4、WebM、MOV 等视频文件。",
       "unsupported_browser": "当前浏览器不支持 WebCodecs 视频编码，请使用较新版本的 Chrome、Edge 或 Safari。",
       "file_too_large": "视频超过 {maxSize} 上限，请先裁剪或压缩。",
-      "video_too_long": "视频超过 {maxDuration} 上限，请先截取需要的片段。",
       "video_load_failed": "视频读取失败，可能是不支持的编码格式或损坏的文件。",
       "encode_failed": "视频编码失败{detail}。",
       "canvas_context": "无法创建画布上下文，请重试。",
@@ -6271,7 +6269,7 @@
   "video_frames": {
     "settings_title": "抽帧设置",
     "drop_title": "点击或拖拽视频上传",
-    "drop_hint": "支持 MP4、WebM、MOV 等常见格式，最长 5 分钟、最大 300MB，所有处理都在本地完成",
+    "drop_hint": "支持 MP4、WebM、MOV 等常见格式，最大 300MB，所有处理都在本地完成",
     "replace": "更换视频",
     "local_note": "请仅处理你拥有权利或已获授权修改的视频。抽帧全程在浏览器本地完成，不会上传到任何服务器。",
     "preview_title": "源视频预览",
@@ -6308,7 +6306,6 @@
       "unsupported_input": "不支持的文件类型，请选择 MP4、WebM、MOV 等视频文件。",
       "unsupported_browser": "当前浏览器不支持所需的视频能力，请使用较新版本的 Chrome、Edge 或 Safari。",
       "file_too_large": "视频超过 {maxSize} 上限，请先裁剪或压缩。",
-      "video_too_long": "视频超过 {maxDuration} 上限，请先截取需要的片段。",
       "video_load_failed": "视频读取失败，可能是不支持的编码格式或损坏的文件。",
       "canvas_context": "无法创建画布上下文，请重试。",
       "encode_failed": "帧编码失败{detail}。",
@@ -6317,5 +6314,27 @@
       "too_many_moments": "最多支持 {maxMoments} 个时间点。",
       "cancelled": "抽帧已取消。"
     }
+  },
+  "video_subtitles": {
+    "choose": "选择视频",
+    "notice": "视频在本地处理；首次需下载 Whisper 模型。最大 300 MB，无固定时长上限，语音按片段依次识别。请校对识别结果。",
+    "language": "语音语言",
+    "auto": "自动检测",
+    "zh": "中文",
+    "en": "英文",
+    "generate": "生成字幕",
+    "busy": "处理中…",
+    "export": "导出带字幕 MP4",
+    "srt": "下载 SRT",
+    "vtt": "下载 VTT",
+    "error": "处理失败，请检查模型网络连接、音轨和浏览器支持后重试。",
+    "empty": "未识别到有效语音，请检查音轨或选择语言后重试。",
+    "limit": "请选择不超过 300 MB、时长有效且带音轨的视频。",
+    "captions": "校对字幕",
+    "start": "开始（秒）",
+    "end": "结束（秒）",
+    "text": "字幕文字",
+    "progress": "当前进度",
+    "export_warning": "导出带字幕 MP4 需要重新编码整段视频，长视频可能耗时较久并占用大量内存，内存不足可能导致失败或页面关闭。请保持页面打开；也可下载 SRT 或 VTT 字幕文件，避免视频重编码。"
   }
 }

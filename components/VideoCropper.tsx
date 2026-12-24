@@ -9,7 +9,6 @@ import { preloadFfmpeg } from '@/lib/utils/audio-browser';
 import { reencodeVideoToMp4 } from '@/lib/utils/video-reencode-browser';
 import {
   validateReencodeFile,
-  REENCODE_MAX_DURATION_SECONDS,
   REENCODE_MAX_FILE_SIZE,
   type ReencodeQuality,
   type VideoReencodeProgress,
@@ -25,6 +24,7 @@ import {
   type CropRect,
   type CropRatioId,
 } from '@/lib/utils/video-crop';
+import { VideoProcessingNotice } from '@/components/VideoProcessingNotice';
 import { ToolLayout } from '@/components/ToolLayout';
 import { videoCropContent } from '@/lib/tools/content/video-crop';
 
@@ -103,8 +103,6 @@ export default function VideoCropper() {
         return t('errors.unsupported_browser');
       case 'file_too_large':
         return t('errors.file_too_large', { maxSize: formatFileSize(REENCODE_MAX_FILE_SIZE) });
-      case 'video_too_long':
-        return t('errors.video_too_long', { maxDuration: REENCODE_MAX_DURATION_SECONDS });
       case 'video_load_failed':
         return t('errors.video_load_failed');
       case 'encode_failed':
@@ -467,6 +465,8 @@ export default function VideoCropper() {
               ))}
             </div>
           </fieldset>
+
+          <VideoProcessingNotice />
 
           <Button onClick={startProcessing} disabled={!canProcess} className="mt-1 w-full">
             {isProcessing ? t('processing') : t('apply')}

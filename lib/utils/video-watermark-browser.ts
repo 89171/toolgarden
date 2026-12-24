@@ -17,7 +17,6 @@ import {
   decideRepairMethod,
   getCropEdgeContact,
   mapProgressRange,
-  MAX_VIDEO_DURATION_SECONDS,
   validateVideoFile,
   type FeatherEdges,
   type VideoWatermarkAppliedMethod,
@@ -852,10 +851,6 @@ export async function removeVideoWatermark(
     throwIfAborted(signal);
     onProgress?.({ stage: 'prepare', label: 'loading', percent: 2 });
     loaded = await loadVideoElement(file);
-
-    if (loaded.duration > MAX_VIDEO_DURATION_SECONDS) {
-      return createFailure('video_too_long');
-    }
 
     const plan = createVideoWatermarkPlan({
       selection,

@@ -19,6 +19,7 @@ import {
   type VideoMergeProgress,
   type VideoMergeSuccess,
 } from '@/lib/utils/video-merge';
+import { VideoProcessingNotice } from '@/components/VideoProcessingNotice';
 import { ToolLayout } from '@/components/ToolLayout';
 import { videoMergeContent } from '@/lib/tools/content/video-merge';
 
@@ -67,10 +68,6 @@ export default function VideoMerger() {
         return t('errors.unsupported_browser');
       case 'file_too_large':
         return t('errors.file_too_large', { maxSize: formatFileSize(MERGE_MAX_FILE_SIZE) });
-      case 'video_too_long':
-        return t('errors.video_too_long');
-      case 'total_too_long':
-        return t('errors.total_too_long');
       case 'too_few_files':
         return t('errors.too_few_files');
       case 'too_many_files':
@@ -282,6 +279,8 @@ export default function VideoMerger() {
               ))}
             </div>
           </fieldset>
+
+          <VideoProcessingNotice />
 
           <Button onClick={startProcessing} disabled={!canProcess} className="mt-1 w-full">
             {isProcessing ? t('processing') : t('apply')}

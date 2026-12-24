@@ -13,13 +13,13 @@ import {
   FRAMES_MAX_MOMENTS,
   FRAMES_JPEG_QUALITY_OPTIONS,
   FRAMES_MAX_FILE_SIZE,
-  FRAMES_MAX_DURATION_SECONDS,
   type FrameExtractionMode,
   type FrameFormat,
   type ExtractedFrame,
   type VideoFramesProgress,
 } from '@/lib/utils/video-frames';
 import { createZipArchive } from '@/lib/utils/zip';
+import { VideoProcessingNotice } from '@/components/VideoProcessingNotice';
 import { ToolLayout } from '@/components/ToolLayout';
 import { videoFramesContent } from '@/lib/tools/content/video-frames';
 
@@ -79,8 +79,6 @@ export default function VideoFrameExtractor() {
         return t('errors.unsupported_browser');
       case 'file_too_large':
         return t('errors.file_too_large', { maxSize: formatFileSize(FRAMES_MAX_FILE_SIZE) });
-      case 'video_too_long':
-        return t('errors.video_too_long', { maxDuration: FRAMES_MAX_DURATION_SECONDS });
       case 'video_load_failed':
         return t('errors.video_load_failed');
       case 'canvas_context':
@@ -434,6 +432,8 @@ export default function VideoFrameExtractor() {
               </label>
             ) : null}
           </fieldset>
+
+          <VideoProcessingNotice />
 
           <Button onClick={startProcessing} disabled={!canProcess} className="mt-1 w-full">
             {isProcessing ? t('processing') : t('apply')}

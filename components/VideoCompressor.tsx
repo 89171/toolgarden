@@ -12,12 +12,12 @@ import {
 import {
   computeOutputSize,
   validateReencodeFile,
-  REENCODE_MAX_DURATION_SECONDS,
   REENCODE_MAX_FILE_SIZE,
   type ReencodeQuality,
   type VideoReencodeProgress,
   type VideoReencodeSuccess,
 } from '@/lib/utils/video-reencode';
+import { VideoProcessingNotice } from '@/components/VideoProcessingNotice';
 import { ToolLayout } from '@/components/ToolLayout';
 import { videoCompressContent } from '@/lib/tools/content/video-compress';
 
@@ -91,8 +91,6 @@ export default function VideoCompressor() {
         return t('errors.unsupported_browser');
       case 'file_too_large':
         return t('errors.file_too_large', { maxSize: formatFileSize(REENCODE_MAX_FILE_SIZE) });
-      case 'video_too_long':
-        return t('errors.video_too_long', { maxDuration: REENCODE_MAX_DURATION_SECONDS });
       case 'video_load_failed':
         return t('errors.video_load_failed');
       case 'encode_failed':
@@ -325,6 +323,8 @@ export default function VideoCompressor() {
           {file && videoMeta && estimatedSize > 0 ? (
             <p className="text-xs leading-5 text-content-muted">{t('estimate', { size: formatFileSize(Math.round(estimatedSize)) })}</p>
           ) : null}
+
+          <VideoProcessingNotice />
 
           <Button onClick={startProcessing} disabled={!file || !videoMeta || isProcessing} className="mt-1 w-full">
             {isProcessing ? t('processing') : t('apply')}

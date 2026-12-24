@@ -646,6 +646,16 @@ Canonical examples:
 - English URL: https://toolgarden.xyz/en/video/merge
 - Chinese URL: https://toolgarden.xyz/zh/video/merge
 
+#### Auto Video Subtitles / 视频自动字幕 (/video/subtitles)
+- ID: `video-subtitles`
+- Category: Convert / 转换
+- Icon label: `CC`
+- Featured: no
+- English description: Generate timed video captions locally with Whisper. Review text and timing, preview subtitles, and export SRT, VTT or an MP4 with permanent captions and the original audio.
+- Chinese description: 使用 Whisper 在浏览器本地自动识别视频语音，生成带时间轴的字幕。支持中英文识别、逐条校对文字与时间、预览字幕，并下载 SRT、VTT 或保留原音轨的带字幕 MP4，视频无需上传服务器。
+- English URL: https://toolgarden.xyz/en/video/subtitles
+- Chinese URL: https://toolgarden.xyz/zh/video/subtitles
+
 #### Video Rotate & Flip / 视频旋转 / 翻转 (/video/rotate)
 - ID: `video-rotate`
 - Category: Convert / 转换

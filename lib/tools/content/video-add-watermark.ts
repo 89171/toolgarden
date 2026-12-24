@@ -18,7 +18,7 @@ export const videoAddWatermarkContent = defineToolContent({
     ],
     notes: [
       '水印会写进导出的每一帧，建议保留原始视频以便后续修改。',
-      '源视频最长 5 分钟、最大 300 MB。支持的输入编码取决于浏览器。',
+      '源视频最大 300 MB，无固定时长上限。支持的输入编码取决于浏览器。',
       '会尽量保留原音轨。原视频静音或音轨处理失败时，结果页会标注无音轨。',
     ],
     specs: [['水印', '单行文字或图片'], ['样式', '大小、可见度、旋转，文字支持颜色及描边'], ['位置', '九宫格和横纵坐标'], ['运动', '固定或碰边反弹，速度可调'], ['输出', 'H.264 MP4，三档画质'], ['处理位置', '浏览器本地处理']],
@@ -45,7 +45,7 @@ export const videoAddWatermarkContent = defineToolContent({
     ],
     notes: [
       'The watermark is drawn into every exported frame. Keep the original if you plan to make changes later.',
-      'The source limit is 300 MB and five minutes. Supported input codecs depend on the browser.',
+      'The source size limit is 300 MB; there is no fixed duration limit. Supported input codecs depend on the browser.',
       'The tool keeps the original soundtrack when possible. The result is labeled as silent when there is no usable audio track.',
     ],
     specs: [['Watermark', 'Single line of text or an image'], ['Style', 'Size, opacity, rotation, text color and outline'], ['Placement', 'Nine presets plus custom coordinates'], ['Motion', 'Fixed or bouncing with adjustable speed'], ['Output', 'H.264 MP4 with three quality presets'], ['Processing', 'Local to your browser']],

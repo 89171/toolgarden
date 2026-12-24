@@ -11,7 +11,6 @@
 export type VideoFramesErrorCode =
   | 'unsupported_input'
   | 'file_too_large'
-  | 'video_too_long'
   | 'unsupported_browser'
   | 'video_load_failed'
   | 'canvas_context'
@@ -26,8 +25,6 @@ export type FrameFormat = 'png' | 'jpeg';
 
 /** 单个文件大小上限：300MB（与其余视频工具一致） */
 export const FRAMES_MAX_FILE_SIZE = 300 * 1024 * 1024;
-/** 单个视频时长上限：5 分钟 */
-export const FRAMES_MAX_DURATION_SECONDS = 300;
 /** 单次最多导出的帧数：控制内存与处理时长 */
 export const FRAMES_MAX_COUNT = 50;
 /** 「指定时间点」模式单次可输入的时间点上限 */

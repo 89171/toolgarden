@@ -202,6 +202,9 @@ ToolGarden provides practical browser-based utilities for developer data, docume
 - **Video Merger / 视频合并** (`/video/merge`): Join multiple video clips into one MP4 in your browser, in file order with a unified resolution and concatenated audio, without uploading your files.
   - English: https://toolgarden.xyz/en/video/merge
   - Chinese: https://toolgarden.xyz/zh/video/merge
+- **Auto Video Subtitles / 视频自动字幕** (`/video/subtitles`): Generate timed video captions locally with Whisper. Review text and timing, preview subtitles, and export SRT, VTT or an MP4 with permanent captions and the original audio.
+  - English: https://toolgarden.xyz/en/video/subtitles
+  - Chinese: https://toolgarden.xyz/zh/video/subtitles
 - **Video Rotate & Flip / 视频旋转 / 翻转** (`/video/rotate`): Rotate a video by 90, 180 or 270 degrees or flip it horizontally or vertically in your browser, re-encoded to MP4 with audio kept, without uploading.
   - English: https://toolgarden.xyz/en/video/rotate
   - Chinese: https://toolgarden.xyz/zh/video/rotate

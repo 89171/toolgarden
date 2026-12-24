@@ -1,7 +1,6 @@
 import { loadVideoElement, seekVideoTo } from './video-reencode-browser';
 import {
   createFrameFilename,
-  FRAMES_MAX_DURATION_SECONDS,
   validateFramesFile,
   type ExtractedFrame,
   type FrameFormat,
@@ -60,9 +59,6 @@ export async function extractFramesFromVideo(
     throwIfAborted(signal);
     onProgress?.({ stage: 'prepare', label: 'loading', percent: 2, completedFrames: 0, totalFrames: times.length });
     loaded = await loadVideoElement(file);
-    if (loaded.duration > FRAMES_MAX_DURATION_SECONDS) {
-      return { ok: false, code: 'video_too_long' };
-    }
 
     const canvas = document.createElement('canvas');
     canvas.width = loaded.width;

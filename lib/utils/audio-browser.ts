@@ -31,6 +31,7 @@ interface ProcessAudioOptions {
   volumeGain?: number;
   playbackRate?: number;
   sampleRate?: number;
+  channels?: 1 | 2;
   silenceThresholdDb?: number;
   silenceDuration?: number;
   onProgress?: (progress: AudioProcessingProgress) => void;
@@ -44,7 +45,7 @@ interface TranscribeAudioOptions {
 
 type FFmpegInstance = import('@ffmpeg/ffmpeg').FFmpeg;
 type TransformersModule = typeof import('@xenova/transformers');
-type Transcriber = (audio: string | URL, options?: Record<string, unknown>) => Promise<{ text?: string }>;
+type Transcriber = (audio: string | URL, options?: Record<string, unknown>) => Promise<{ text?: string; chunks?: { text: string; timestamp: [number, number | null] }[] }>;
 
 // JS 内核同源托管，WASM 使用对象存储，避免超过部署平台单文件大小限制。
 // 加载失败时回退 CDN；资源首次下载后写入 Cache API 持久缓存。
@@ -299,7 +300,7 @@ function buildCommand(inputNames: string[], outputName: string, options: Process
   }
 
   if (options.mode === 'to-wav' || options.targetFormat === 'wav') {
-    return ['-i', inputNames[0], '-vn', '-acodec', 'pcm_s16le', '-ar', '44100', '-ac', '2', outputName];
+    return ['-i', inputNames[0], '-vn', '-acodec', 'pcm_s16le', '-ar', String(Math.round(clampNumber(options.sampleRate, 8000, 96000, DEFAULT_SAMPLE_RATE))), '-ac', String(options.channels ?? 2), outputName];
   }
 
   if (options.mode === 'volume') {
@@ -554,6 +555,7 @@ export async function transcribeAudioFile(
     return {
       ok: true,
       text: removeConsecutiveRepeatedTranscriptSentences(result.text ?? ''),
+      chunks: result.chunks,
       durationMs: Math.round(performance.now() - startedAt),
     };
   } catch (error) {
