@@ -438,6 +438,15 @@ export const toolRegistry: ToolMeta[] = [
     featured: true,
   },
   {
+    id: 'video-add-watermark',
+    name: '视频加水印',
+    description: '在浏览器本地为视频添加文字或图片水印，自定义位置、颜色和透明度，支持碰到画面边缘反弹，导出 MP4。',
+    path: '/video/add-watermark',
+    icon: 'WM+',
+    category: 'convert',
+    featured: true,
+  },
+  {
     id: 'video-remove-watermark',
     name: '视频去水印',
     description: '在浏览器本地去除视频固定水印，自动选择时域重建或 MI-GAN AI 补全水印选区，支持边缘羽化过渡，导出带音轨的 MP4，文件不上传服务器。',

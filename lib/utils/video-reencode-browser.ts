@@ -35,6 +35,8 @@ import {
  * 全程在浏览器本地完成，视频不会上传到任何服务器。
  */
 
+export type DrawVideoOverlay = (context: CanvasRenderingContext2D, timeSeconds: number) => void;
+
 export interface ReencodeOptions {
   quality: ReencodeQuality;
   /** 输出分辨率长边上限（px），null 或 0 表示保持原分辨率 */
@@ -45,6 +47,8 @@ export interface ReencodeOptions {
   crop?: { x: number; y: number; width: number; height: number } | null;
   /** 几何变换（旋转 / 翻转），null 或恒等表示不改变画面方向 */
   transform?: VideoTransform | null;
+  /** 在画面变换后绘制覆盖层。时间相对于输出视频起点，单位为秒。 */
+  drawOverlay?: DrawVideoOverlay;
   /** 输出文件名后缀（不含扩展名） */
   suffix: string;
   onProgress?: (progress: VideoReencodeProgress) => void;
@@ -321,6 +325,7 @@ interface RenderContext {
   crop: PixelRect | null;
   /** 几何变换（旋转 / 翻转），null 表示不改变方向 */
   transform: VideoTransform | null;
+  drawOverlay?: DrawVideoOverlay;
   bitrate: number;
   onProgress?: (progress: VideoReencodeProgress) => void;
   signal?: AbortSignal;
@@ -330,21 +335,19 @@ interface RenderContext {
  * 从解码帧直接产出目标帧：
  * - 无裁剪且无变换时原帧直通（零拷贝快路径）
  * - 有裁剪时优先硬件 visibleRect 裁剪缩放
- * - 有旋转 / 翻转时必须经 canvas 合成（visibleRect 无法表达几何变换）
+ * - 旋转、翻转或叠加覆盖层时经 canvas 合成
  */
 function createOutputFrame(
   frame: VideoFrame,
-  crop: PixelRect | null,
-  transform: VideoTransform | null,
-  outputWidth: number,
-  outputHeight: number,
-  canvas: HTMLCanvasElement | null,
-  context2d: CanvasRenderingContext2D | null
+  context: RenderContext,
+  context2d: CanvasRenderingContext2D | null,
+  timeSeconds: number,
 ): VideoFrame {
+  const { crop, transform, outputWidth, outputHeight, drawOverlay } = context;
   const transformed = Boolean(transform && !isIdentityTransform(transform));
-  if (!crop && !transformed) return frame;
+  if (!crop && !transformed && !drawOverlay) return frame;
   // 仅裁剪（无几何变换）时优先走硬件 visibleRect 路径：解码器内直接完成裁剪与缩放
-  if (crop && !transformed) {
+  if (crop && !transformed && !drawOverlay) {
     try {
       return new VideoFrame(frame, {
         visibleRect: { x: crop.x, y: crop.y, width: crop.width, height: crop.height },
@@ -355,49 +358,31 @@ function createOutputFrame(
       // 部分平台不支持 visibleRect，回退 canvas 合成
     }
   }
-  if (!canvas || !context2d) return frame;
-  const sx = crop?.x ?? 0;
-  const sy = crop?.y ?? 0;
-  const sw = crop?.width ?? frame.displayWidth;
-  const sh = crop?.height ?? frame.displayHeight;
-  // 源画面按 oriented 尺寸 → 输出尺寸的统一比例缩放，maxLongSide 降分辨率时不会溢出画布
-  const oriented = transformed && transform
-    ? computeTransformedSize(sw, sh, transform.rotation)
-    : { width: sw, height: sh };
-  const scale = outputWidth / Math.max(1, oriented.width);
-  const dw = sw * scale;
-  const dh = sh * scale;
-  context2d.fillStyle = '#000000';
-  context2d.fillRect(0, 0, outputWidth, outputHeight);
-  context2d.save();
-  context2d.translate(outputWidth / 2, outputHeight / 2);
-  if (transformed && transform) {
-    context2d.rotate((transform.rotation * Math.PI) / 180);
-    context2d.scale(transform.flipHorizontal ? -1 : 1, transform.flipVertical ? -1 : 1);
-  }
-  context2d.drawImage(frame, sx, sy, sw, sh, -dw / 2, -dh / 2, dw, dh);
-  context2d.restore();
-  return new VideoFrame(canvas, { timestamp: frame.timestamp });
+  if (!context2d) return frame;
+  drawVideoFrame(context2d, frame, context, timeSeconds);
+  return new VideoFrame(context2d.canvas, {
+    timestamp: frame.timestamp,
+    duration: frame.duration ?? undefined,
+  });
 }
 
-/** 播放路径的帧合成：与 createOutputFrame 同一套变换逻辑，源换成 video 元素 */
-function drawPlaybackFrame(
+/** 解码与播放路径共用合成逻辑，覆盖层使用最终画面的坐标。 */
+function drawVideoFrame(
   context2d: CanvasRenderingContext2D,
-  source: HTMLVideoElement,
-  crop: PixelRect | null,
-  transform: VideoTransform | null,
-  outputWidth: number,
-  outputHeight: number
+  source: HTMLVideoElement | VideoFrame,
+  { crop, transform, outputWidth, outputHeight, drawOverlay }: RenderContext,
+  timeSeconds: number,
 ): void {
   if (!crop && isIdentityTransform(transform)) {
     context2d.drawImage(source, 0, 0, outputWidth, outputHeight);
+    drawOverlay?.(context2d, timeSeconds);
     return;
   }
   const transformed = Boolean(transform && !isIdentityTransform(transform));
   const sx = crop?.x ?? 0;
   const sy = crop?.y ?? 0;
-  const sw = crop?.width ?? source.videoWidth;
-  const sh = crop?.height ?? source.videoHeight;
+  const sw = crop?.width ?? ('videoWidth' in source ? source.videoWidth : source.displayWidth);
+  const sh = crop?.height ?? ('videoHeight' in source ? source.videoHeight : source.displayHeight);
   // 与 createOutputFrame 相同：按 oriented → 输出的统一比例缩放，避免 maxLongSide 降分辨率时溢出
   const oriented = transformed && transform
     ? computeTransformedSize(sw, sh, transform.rotation)
@@ -415,6 +400,7 @@ function drawPlaybackFrame(
   }
   context2d.drawImage(source, sx, sy, sw, sh, -dw / 2, -dh / 2, dw, dh);
   context2d.restore();
+  drawOverlay?.(context2d, timeSeconds);
 }
 
 /* ────────────────────────────── 路径 A：WebCodecs 解码 ────────────────────────────── */
@@ -424,7 +410,7 @@ function drawPlaybackFrame(
  * 返回 null 表示该素材不适合走解码路径（容器/编码不支持、体积过大、无可用帧），调用方应回退播放路径。
  */
 async function renderWithVideoDecoder(context: RenderContext & { file: File }): Promise<Blob | null> {
-  const { file, range, outputWidth, outputHeight, crop, transform, bitrate, onProgress, signal } = context;
+  const { file, range, outputWidth, outputHeight, crop, transform, drawOverlay, bitrate, onProgress, signal } = context;
   if (typeof VideoDecoder === 'undefined' || typeof VideoEncoder === 'undefined') return null;
   if (!isIsoBmffSource(file)) return null;
   if (file.size > DECODER_PATH_MAX_BYTES) return null;
@@ -436,7 +422,6 @@ async function renderWithVideoDecoder(context: RenderContext & { file: File }): 
 
   let decoder: VideoDecoder | null = null;
   let encoder: VideoEncoder | null = null;
-  let canvas: HTMLCanvasElement | null = null;
   let context2d: CanvasRenderingContext2D | null = null;
   /** 便于在 await 之后安全取回解码器实例（绕开 TS 的闭包窄化） */
   const readDecoder = (): VideoDecoder | null => decoder;
@@ -458,11 +443,12 @@ async function renderWithVideoDecoder(context: RenderContext & { file: File }): 
       firstTimestampBehavior: 'offset',
     });
 
-    if (crop || !isIdentityTransform(transform)) {
-      canvas = document.createElement('canvas');
+    if (crop || !isIdentityTransform(transform) || drawOverlay) {
+      const canvas = document.createElement('canvas');
       canvas.width = outputWidth;
       canvas.height = outputHeight;
       context2d = canvas.getContext('2d', { alpha: false });
+      if (drawOverlay && !context2d) return null;
     }
 
     const encoderState: { error: Error | null } = { error: null };
@@ -495,7 +481,7 @@ async function renderWithVideoDecoder(context: RenderContext & { file: File }): 
         const timestamp = Math.max(frame.timestamp, lastEncodedUs + 1);
         lastEncodedUs = timestamp;
         const relativeUs = Math.max(0, timestamp - startUs);
-        const output = createOutputFrame(frame, crop, transform, outputWidth, outputHeight, canvas, context2d);
+        const output = createOutputFrame(frame, context, context2d, relativeUs / 1_000_000);
         const keyFrame = relativeUs - lastKeyAtUs >= KEYFRAME_INTERVAL_SECONDS * 1_000_000;
         if (keyFrame) lastKeyAtUs = relativeUs;
         encoder!.encode(output, { keyFrame });
@@ -606,7 +592,7 @@ async function renderWithVideoDecoder(context: RenderContext & { file: File }): 
 
 /** 播放并逐帧重编码（WebCodecs + mp4-muxer），只处理 [start, end] 区间 */
 async function renderAndEncode(context: RenderContext): Promise<Blob> {
-  const { video, range, outputWidth, outputHeight, crop, transform, bitrate, onProgress, signal } = context;
+  const { video, range, outputWidth, outputHeight, bitrate, onProgress, signal } = context;
   const { start, end } = range;
   const spanSeconds = Math.max(0.1, end - start);
 
@@ -714,10 +700,8 @@ async function renderAndEncode(context: RenderContext): Promise<Blob> {
           }
           lastFrameAt.value = performance.now();
 
-          // 帧合成：裁剪 / 旋转 / 翻转统一走 drawPlaybackFrame，恒等时直通
-          drawPlaybackFrame(context2d, source, crop, transform, outputWidth, outputHeight);
-
           const relativeTime = Math.max(0, metadata.mediaTime - start);
+          drawVideoFrame(context2d, source, context, relativeTime);
           const timestamp = Math.max(0, Math.round(relativeTime * 1_000_000));
           // 帧时长取相邻帧时间戳差。不能用 expectedDisplayTime - mediaTime：
           // 前者是文档时钟（页面打开起算的毫秒数），后者是媒体时钟，二者相减
@@ -793,7 +777,7 @@ export async function reencodeVideoToMp4(
   options: ReencodeOptions
 ): Promise<VideoReencodeResult> {
   const startedAt = performance.now();
-  const { quality, maxLongSide = null, trim = null, crop = null, transform = null, suffix, onProgress, signal } = options;
+  const { quality, maxLongSide = null, trim = null, crop = null, transform = null, drawOverlay, suffix, onProgress, signal } = options;
 
   const fileCheck = validateReencodeFile(file);
   if (!fileCheck.ok) {
@@ -842,6 +826,7 @@ export async function reencodeVideoToMp4(
       outputHeight: size.height,
       crop,
       transform: transform && !isIdentityTransform(transform) ? transform : null,
+      drawOverlay,
       bitrate,
       onProgress,
       signal,
@@ -858,6 +843,7 @@ export async function reencodeVideoToMp4(
     }
     throwIfAborted(signal);
 
+    onProgress?.({ stage: 'audio', label: 'waiting-audio', percent: MUX_PROGRESS_START });
     const audio = await audioTask;
     throwIfAborted(signal);
 

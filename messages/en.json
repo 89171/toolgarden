@@ -1443,6 +1443,7 @@
     "jwt": "JWT decoder,JWT parser,decode JWT token,JWT signature verifier,inspect JWT payload,HS256 validator,JWT decoder online,view JWT payload,HS256 signature verify,debug JWT online",
     "audio-lyric-video": "lyric video maker, MV generator, MP3 to MP4, LRC lyric video, music video maker online, make lyric video",
     "font-preview": "font preview, online font viewer, local font preview, system fonts, view installed fonts, TTF preview, OTF preview, WOFF preview",
+    "video-add-watermark": "add watermark to video, bouncing video watermark, moving video watermark, text watermark, logo watermark, online video watermark maker",
     "video-remove-watermark": "remove video watermark, video watermark remover, video watermark removal online, delete logo from video, free video watermark remover",
     "video-to-gif": "video to gif, mp4 to gif, video to gif converter online, make gif from video, free gif maker",
     "video-compress": "compress video, video compressor online, reduce video file size, free video compression, mp4 compressor",
@@ -5633,6 +5634,10 @@
       "name": "Font Preview",
       "description": "Browse local fonts or upload TTF, OTF, WOFF and WOFF2 files, then preview text with adjustable size, line height and spacing, locally in your browser."
     },
+    "video-add-watermark": {
+      "name": "Add Watermark to Video",
+      "description": "Add a text or image watermark to a video locally in your browser. Customize its position, color, size and opacity, pin it or make it bounce off the frame edges, then export an MP4."
+    },
     "video-remove-watermark": {
       "name": "Video Watermark Remover",
       "description": "Remove fixed watermarks from videos in your browser: temporal reconstruction on moving backgrounds or MI-GAN AI inpainting, with audio kept."
@@ -6170,6 +6175,52 @@
       "video_load_failed": "Failed to read a video; the encoding may be unsupported or the file damaged.",
       "canvas_context": "Could not create a canvas context, please retry.",
       "cancelled": "Merging cancelled."
+    }
+  },
+  "video_add_watermark": {
+    "preview": "Video preview",
+    "choose_video": "Choose or drop a video",
+    "replace": "Replace video",
+    "file_hint": "Use an MP4, WebM, MOV, or another video your browser can play. Up to 5 minutes and 300 MB.",
+    "local_note": "Your video and watermark image are processed in your browser.",
+    "outline": "Black outline",
+    "opacity": "Opacity",
+    "movement": "Watermark movement",
+    "fixed": "Fixed position",
+    "bounce": "Bounce off edges",
+    "bounce_hint": "Play the video to preview the bounce. The watermark changes direction when it reaches an edge.",
+    "position": "Watermark position",
+    "start_position": "Starting position",
+    "custom_position": "Custom position",
+    "position_x": "Horizontal position",
+    "position_y": "Vertical position",
+    "speed": "Speed relative to the shorter frame edge",
+    "quality": "Export quality",
+    "quality_high": "High",
+    "quality_medium": "Medium",
+    "quality_low": "Low",
+    "export": "Export watermarked MP4",
+    "cancel": "Cancel export",
+    "result": "Export result",
+    "download": "Download MP4",
+    "audio_kept": "Original sound kept",
+    "audio_none": "No audio track",
+    "progress": {
+      "prepare": "Reading video",
+      "model": "Preparing frames",
+      "render": "Drawing watermark on video frames",
+      "audio": "Adding audio track",
+      "done": "Export complete"
+    },
+    "errors": {
+      "file_too_large": "The video exceeds {limit}. Compress or trim it first.",
+      "unsupported_input": "Choose a video file such as MP4, WebM, or MOV.",
+      "video_too_long": "The video is longer than 5 minutes. Trim it to the portion you need first.",
+      "video_load_failed": "Could not load the video. The file may be damaged or its codec may be unsupported.",
+      "invalid_logo": "Could not load the watermark image. Choose a PNG, JPG, or WebP with supported dimensions.",
+      "unsupported_browser": "This browser cannot encode this video as H.264. Try a recent version of Chrome, Edge, or Safari.",
+      "export_failed": "Could not export the video. Try again or choose another video.",
+      "cancelled": "Export cancelled."
     }
   },
   "video_rotate": {

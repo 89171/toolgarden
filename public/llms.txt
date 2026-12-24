@@ -178,6 +178,9 @@ ToolGarden provides practical browser-based utilities for developer data, docume
 - **Subtitle Maker / 字幕编辑器** (`/subtitle-maker`): Free online LRC, SRT, and VTT subtitle editor and converter with media preview, timeline calibration, and subtitle export
   - English: https://toolgarden.xyz/en/subtitle-maker
   - Chinese: https://toolgarden.xyz/zh/subtitle-maker
+- **Add Watermark to Video / 视频加水印** (`/video/add-watermark`): Add a text or image watermark to a video locally in your browser. Customize its position, color, size and opacity, pin it or make it bounce off the frame edges, then export an MP4.
+  - English: https://toolgarden.xyz/en/video/add-watermark
+  - Chinese: https://toolgarden.xyz/zh/video/add-watermark
 - **Video Watermark Remover / 视频去水印** (`/video/remove-watermark`): Remove fixed watermarks from videos in your browser: temporal reconstruction on moving backgrounds or MI-GAN AI inpainting, with audio kept.
   - English: https://toolgarden.xyz/en/video/remove-watermark
   - Chinese: https://toolgarden.xyz/zh/video/remove-watermark

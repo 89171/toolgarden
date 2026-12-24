@@ -566,6 +566,16 @@ Canonical examples:
 - English URL: https://toolgarden.xyz/en/subtitle-maker
 - Chinese URL: https://toolgarden.xyz/zh/subtitle-maker
 
+#### Add Watermark to Video / 视频加水印 (/video/add-watermark)
+- ID: `video-add-watermark`
+- Category: Convert / 转换
+- Icon label: `WM+`
+- Featured: yes
+- English description: Add a text or image watermark to a video locally in your browser. Customize its position, color, size and opacity, pin it or make it bounce off the frame edges, then export an MP4.
+- Chinese description: 在浏览器本地为视频添加文字或图片水印，自定义位置、颜色、大小和透明度，支持固定水印或碰边反弹的动态水印，导出 MP4。
+- English URL: https://toolgarden.xyz/en/video/add-watermark
+- Chinese URL: https://toolgarden.xyz/zh/video/add-watermark
+
 #### Video Watermark Remover / 视频去水印 (/video/remove-watermark)
 - ID: `video-remove-watermark`
 - Category: Convert / 转换

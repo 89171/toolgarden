@@ -1443,6 +1443,7 @@
     "jwt": "JWT解析,JWT解码,JWT Token解析,JWT签名验证,查看JWT Payload,HS256校验,JWT在线解析,JWT Token解码,HS256签名验证,JWT调试工具",
     "audio-lyric-video": "MV生成器,歌词视频制作,MP3转MP4,LRC歌词视频,在线制作MV,歌词视频生成",
     "font-preview": "字体预览,在线字体查看,本机字体预览,系统字体查看,查看已安装字体,TTF预览,OTF预览,WOFF预览",
+    "video-add-watermark": "视频加水印,视频动态水印,反弹水印,视频文字水印,视频Logo水印,在线视频加水印",
     "video-remove-watermark": "视频去水印,去除视频水印,视频水印消除,在线视频去水印,视频去logo,视频去水印免费",
     "video-to-gif": "视频转GIF,视频生成GIF,在线视频转GIF,MP4转GIF,GIF制作,视频截取动图",
     "video-compress": "视频压缩,视频压缩在线,免费视频压缩,压缩视频体积,MP4压缩,视频变小",
@@ -5633,6 +5634,10 @@
       "name": "字体预览",
       "description": "选择本机已安装字体或上传字体文件，实时预览文字排版，可调节字号、行高与字距，支持 TTF、OTF、WOFF、WOFF2 格式，浏览器本地处理，无需上传或安装。"
     },
+    "video-add-watermark": {
+      "name": "视频加水印",
+      "description": "在浏览器本地为视频添加文字或图片水印，自定义位置、颜色、大小和透明度，支持固定水印或碰边反弹的动态水印，导出 MP4。"
+    },
     "video-remove-watermark": {
       "name": "视频去水印",
       "description": "在浏览器本地去除视频固定水印，自动选择时域重建或 MI-GAN AI 补全水印选区，支持边缘羽化过渡，导出带音轨的 MP4，文件不上传服务器。"
@@ -6170,6 +6175,52 @@
       "video_load_failed": "视频读取失败，可能是不支持的编码格式或损坏的文件。",
       "canvas_context": "无法创建画布上下文，请重试。",
       "cancelled": "合并已取消。"
+    }
+  },
+  "video_add_watermark": {
+    "preview": "视频预览",
+    "choose_video": "选择或拖入视频",
+    "replace": "更换视频",
+    "file_hint": "支持浏览器可播放的 MP4、WebM、MOV 等视频，最长 5 分钟，最大 300 MB。",
+    "local_note": "视频和水印图片都在浏览器本地处理。",
+    "outline": "黑色描边",
+    "opacity": "不透明度",
+    "movement": "水印运动",
+    "fixed": "固定位置",
+    "bounce": "动态反弹",
+    "bounce_hint": "播放视频查看反弹效果。水印碰到画面边缘时会改变方向。",
+    "position": "水印位置",
+    "start_position": "起始位置",
+    "custom_position": "自定义位置",
+    "position_x": "横向位置",
+    "position_y": "纵向位置",
+    "speed": "移动速度（以画面短边为基准）",
+    "quality": "导出画质",
+    "quality_high": "高",
+    "quality_medium": "中",
+    "quality_low": "低",
+    "export": "导出带水印的 MP4",
+    "cancel": "取消导出",
+    "result": "导出结果",
+    "download": "下载 MP4",
+    "audio_kept": "已保留原视频声音",
+    "audio_none": "无音轨",
+    "progress": {
+      "prepare": "正在读取视频",
+      "model": "正在准备画面",
+      "render": "正在逐帧添加水印",
+      "audio": "正在合并音轨",
+      "done": "导出完成"
+    },
+    "errors": {
+      "file_too_large": "视频超过 {limit}，请先压缩或截取。",
+      "unsupported_input": "请选择 MP4、WebM、MOV 等视频文件。",
+      "video_too_long": "视频超过 5 分钟，请先截取需要的片段。",
+      "video_load_failed": "视频读取失败，文件可能已损坏或浏览器不支持这种编码。",
+      "invalid_logo": "无法读取水印图片，请选择尺寸合适的 PNG、JPG 或 WebP。",
+      "unsupported_browser": "当前浏览器不支持此视频的 H.264 编码，请尝试较新版本的 Chrome、Edge 或 Safari。",
+      "export_failed": "视频导出失败，请重试或更换视频。",
+      "cancelled": "已取消导出。"
     }
   },
   "video_rotate": {
